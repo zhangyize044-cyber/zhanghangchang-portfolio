@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiseFlow 味径 · 从餐厅那道菜，到今晚的餐桌 · 张航畅作品集</title>
+<meta name="dsh-design" content="web">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="print.css">
+<link rel="stylesheet" href="case-shell.css">
+<style>
+  .case-hero__media img { object-position: 50% 0%; }
+  .case-hero__media { height: auto; aspect-ratio: 12 / 5; }
+  .case-hero__inner { margin-top: 0; padding-top: var(--s-7); }
+  .mf-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .mf-three .figure + .figure { margin-top: 0; }
+  .mf-three img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; }
+  .mf-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .mf-two .figure + .figure { margin-top: 0; }
+  .mf-mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); max-width: 520px; }
+  .mf-mobile .figure + .figure { margin-top: 0; }
+  .mf-mobile img { width: 100%; height: auto; }
+  .mf-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .mf-note { max-width: 40em; }
+  .print-only { display: none; }
+  @media (max-width: 1024px) {
+    .mf-three { grid-template-columns: 1fr; }
+    .mf-two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .case-hero__media { height: auto; aspect-ratio: 16 / 10; }
+    .case-hero__inner { padding-top: var(--s-5); }
+  }
+  @media print {
+    .case-hero__media { height: 62mm !important; }
+    .case-hero__media::after { display: none !important; }
+    .case-hero__inner { margin-top: 0 !important; padding: 6mm 0 0 !important; }
+    .case-hero h1 { color: var(--c-ink) !important; }
+    .case-hero__sub { color: var(--c-text-2) !important; }
+    .case-hero__no { color: var(--c-gold-deep) !important; }
+    .mf-three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .mf-two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .mf-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: none !important; }
+    .figure img { max-height: none !important; height: auto !important; object-fit: contain !important; }
+    .mf-three img { max-height: 55mm !important; object-fit: cover !important; }
+    .mf-mobile { max-width: 55% !important; }
+    .mf-mobile-block { display: none !important; }
+    .player { display: none !important; }
+    .print-only { display: block !important; }
+    .section { padding: 6mm 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="legacy-top">
+  <div class="legacy-top__in">
+    <a class="legacy-top__brand" href="home.html">张航畅 <span>ZHANG HANGCHANG</span></a>
+    <nav class="legacy-top__nav" aria-label="作品集导航">
+      <a href="home.html#work-miseflow">← 返回作品集</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--nav-h);
+    background: rgba(23, 22, 20, .88);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--c-inv-line-2);
+    color: var(--c-inv-text);
+  }
+  .site-nav .site-nav__in {
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+    height: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .site-nav .site-nav__brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  .site-nav .site-nav__mark {
+    font-family: var(--f-latin);
+    font-size: var(--fs-12);
+    letter-spacing: .24em;
+    color: var(--c-inv-text);
+  }
+  .site-nav .site-nav__role {
+    font-family: var(--f-latin);
+    font-size: var(--fs-12);
+    letter-spacing: .14em;
+    color: var(--c-gold);
+  }
+  .site-nav .site-nav__links { display: flex; align-items: center; gap: var(--s-4); margin-left: auto; }
+  .site-nav .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 24px;
+    padding: 0 6px;
+    font-size: var(--fs-12);
+    letter-spacing: .1em;
+    white-space: nowrap;
+    color: var(--c-inv-2);
+    transition: color var(--dur) var(--ease);
+  }
+  .site-nav .site-nav__link:hover { color: var(--c-inv-text); }
+  .site-nav .site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 6px; right: 6px; bottom: 12px;
+    height: 1px;
+    background: var(--c-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+  .site-nav .site-nav__link:hover::after { transform: scaleX(1); }
+  .site-nav[data-nav-page="work"] .site-nav__link[data-nav="work"],
+  .site-nav[data-nav-page="storyboard"] .site-nav__link[data-nav="storyboard"],
+  .site-nav[data-nav-page="3d"] .site-nav__link[data-nav="3d"],
+  .site-nav[data-nav-page="lab"] .site-nav__link[data-nav="lab"],
+  .site-nav[data-nav-page="resume"] .site-nav__link[data-nav="resume"] { color: var(--c-gold); }
+  .site-nav[data-nav-page="work"] .site-nav__link[data-nav="work"]::after,
+  .site-nav[data-nav-page="storyboard"] .site-nav__link[data-nav="storyboard"]::after,
+  .site-nav[data-nav-page="3d"] .site-nav__link[data-nav="3d"]::after,
+  .site-nav[data-nav-page="lab"] .site-nav__link[data-nav="lab"]::after,
+  .site-nav[data-nav-page="resume"] .site-nav__link[data-nav="resume"]::after { transform: scaleX(1); }
+  .site-nav .site-nav__cta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 var(--s-4);
+    border: 1px solid var(--c-gold);
+    color: var(--c-gold);
+    font-size: var(--fs-12);
+    letter-spacing: .14em;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .site-nav .site-nav__cta:hover { background: var(--c-gold); color: var(--c-ink); }
+  @media (max-width: 900px) {
+    .site-nav .site-nav__role { display: none; }
+    .site-nav .site-nav__links { gap: 2px; }
+    .site-nav .site-nav__link { font-size: var(--fs-12); letter-spacing: .02em; padding: 0 5px; }
+    .site-nav .site-nav__cta { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-nav .site-nav__mark { font-size: var(--fs-12); letter-spacing: .04em; }
+    .site-nav .site-nav__in { gap: var(--s-2); padding: 0 16px; }
+    .site-nav .site-nav__link { padding: 0 4px; letter-spacing: 0; }
+    /* 手机宽度放不下 5 个入口，先收起最长的「漫剧分镜」——首页与案例页仍可进入 */
+    .site-nav .site-nav__link[data-nav="storyboard"] { display: none; }
+  }
+</style>
+
+<div class="case-hero" role="region" aria-label="案例封面">
+  <div class="case-hero__media">
+    <img src="assets/miseflow-hero.png" alt="MiseFlow 味径首页：主标题「从理想菜品，到你真正的餐桌」、两个入口与四个典型场景" width="1440" height="900">
+  </div>
+  <div class="wrap">
+    <div class="case-hero__inner">
+      <div class="case-hero__no">Case 07 / Product · AI · Engineering</div>
+      <h1>MiseFlow 味径 · 从餐厅那道菜，到今晚的餐桌</h1>
+      <p class="case-hero__sub">自命题 AI 烹饪转译原型，2026。输入想复刻的菜与手边食材，先拆结构、再算差距、重构成能做的路径——每一步写清依据与代价，做不到时直接说做不到。</p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="meta-grid">
+        <div>
+          <span class="meta-k">Role</span>
+          <span class="meta-v">命题 / 产品定义 / 信息架构 / 交互与视觉 / 前端实现 / 测试</span>
+        </div>
+        <div>
+          <span class="meta-k">Timeline</span>
+          <span class="meta-v">2026 · 自命题</span>
+        </div>
+        <div>
+          <span class="meta-k">Deliverable</span>
+          <span class="meta-v">可运行 Web 应用 · 烹饪功能知识库 · 设计系统 · 测试与真实截图</span>
+        </div>
+        <div>
+          <span class="meta-k">Tools</span>
+          <span class="meta-v">React 19 · TypeScript · Vite · Node · SQLite · 手写 WebGL；AI 辅助代码草稿与独立审查</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">01 / Background</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">想复刻一道菜，现实只有这口锅和这些料</h2>
+        <p class="body-copy">在餐厅吃到一道菜，回家想复刻。可标准菜谱默认你有它在用的酒、设备与三小时；你的冰箱里只有另一些东西，还带着“不碰乳制品”的限制。</p>
+        <p class="body-copy">我把问题定在这里：不先推荐新菜，也不做冰箱识别，而是从“我想做的那道菜”出发，把菜品结构与现实条件的差距算清楚。</p>
+        <div class="verdict">
+          <div>
+            <p>“目标已经定了，缺一两样料时，下一步怎么办？”</p>
+            <p class="small" style="margin-top:var(--s-3)">一句话定位：从理想菜品到现实餐桌的烹饪转译系统。</p>
+          </div>
+        </div>
+      </div>
+      <figure class="figure">
+        <img src="assets/miseflow-scenarios.png" alt="MiseFlow 首页四个典型场景：餐厅鸭胸、乳糖不耐烩饭、没有马斯卡彭的提拉米苏、基础调料黑椒牛柳" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.01</b><span>首页四个典型缺口场景一键载入。第一次来的人不用先读懂引擎，点开就是一个具体难题。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="wrap split split--reverse">
+      <div>
+        <div class="eyebrow">02 / Problem</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">菜谱给答案，不给“缺料怎么办”</h2>
+        <p class="body-copy">菜谱库回答“标准怎么做”，冰箱推荐回答“手边能做什么”。中间那段没人接：目标已经定了，但缺一两样关键材料、缺设备、缺时间，或有过敏禁忌。</p>
+        <p class="body-copy">替代失败往往不是名字不像，而是功能不对。约束也很清楚：一个人、零预算、没有模型密钥；照片识别不能假装可用，规则引擎必须独立跑通。</p>
+        <p class="body-copy">我给自己定的验收线：每个结论都能展开依据，每条替代都写明代价，做不到就不做。</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/miseflow-gap.png" alt="MiseFlow 差距分析：鸭胸、樱桃、波特酒、黄油等需求按已有、可重构、需购买、冲突分类" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.02</b><span>差距矩阵：每项需求拆成已有 / 可重构 / 需购买 / 冲突。波特酒一行直接给出“红葡萄酒 + 白砂糖”，并写明会失去什么。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">03 / Direction</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">否掉“让模型写一道菜”，改按功能推理</h2>
+        <p class="body-copy">先试过两条更快的路：让模型直接写一份替代版菜谱——约束不可保证、结论不可复算；做拍冰箱推荐菜——起点偏离了目标。两条都放弃。</p>
+        <p class="body-copy">留下来的洞察是：食材在菜里的身份不是名字，是功能。黄油同时是脂肪、乳香、乳化剂和约 16% 的水；把它按 21 类烹饪功能拆开，替代才能说清补上了什么、丢了什么。</p>
+        <p class="body-copy">替代可以是一换一、两三种组合，或继续展开的多级链；过敏与饮食限制在搜索之前就过滤。</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/miseflow-graph.png" alt="MiseFlow 知识图谱：107 个食材节点、81 条替代超图边，以及功能图例" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.03</b><span>知识图谱：107 食材 × 21 类功能、81 条替代边。图由引擎使用的同一份数据直接渲染，不是装饰。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 / Solution</div>
+          <h2 class="h-section">三个决定：按功能替代、三种目标、每条都能解释</h2>
+        </div>
+        <p class="lede" style="max-width:26em">功能优先；路线按目标分；结果能被复核，也能被拒绝。</p>
+      </div>
+
+      <div class="mf-three">
+        <figure class="figure">
+          <img src="assets/miseflow-plans.png" alt="MiseFlow 三条路线对比：高还原、手边材料版、风味再构版的时间、成本与还原度" width="1440" height="900">
+          <figcaption class="figcap"><b>FIG.04</b><span>三条路线。手边材料已经足够接近时，高还原与手边材料会收敛；界面直说收敛，不硬造差异。</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/miseflow-alt.png" alt="MiseFlow 替代账本：波特酒由红葡萄酒加白砂糖重构，功能覆盖 100%、风味接近 64%" width="1440" height="900">
+          <figcaption class="figcap"><b>FIG.05</b><span>替代账本：功能覆盖、风味偏移、已有材料比例与额外购买都摊开，B 级还原的代价写在同级。</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/miseflow-cook.png" alt="MiseFlow 烹饪模式：一次一步，显示当前步骤、为什么与安全温度" width="1440" height="900">
+          <figcaption class="figcap"><b>FIG.06</b><span>烹饪模式：一次只给一步，带“为什么”、可观察线索、安全温度与计时。</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="steps" style="margin-top:var(--s-6)">
+        <div class="step">
+          <span class="step__no">A1–A8</span>
+          <span class="step__t">算清楚</span>
+          <span class="step__d">反向解析结构 → 107×21 功能图谱 → 过敏/饮食硬约束前置 → 单体、组合与多级替代 → 可解释评分。</span>
+        </div>
+        <div class="step">
+          <span class="step__no">A9–A15</span>
+          <span class="step__t">说清楚</span>
+          <span class="step__d">三条目标路线、用量缩放、成本区间；工艺转译写明保留与失去；安全阈值指公开来源；无解时返回“做不了”。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">05 / Evidence</div>
+          <h2 class="h-section">能复跑，才算证据</h2>
+        </div>
+        <p class="lede" style="max-width:26em">不是“看起来很 AI”，是能在另一台电脑上复现的数字与能核对的结果。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-k">Unit / Integration</div>
+          <div class="stat-v">75<small>/75</small></div>
+          <div class="stat-note">知识库 · 替代超图 · 方案 · 契约 · 推荐 · 素材合规</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">HTTP API</div>
+          <div class="stat-v">39<small>/39</small></div>
+          <div class="stat-note">含负路径、持久化、路径穿越与密钥不落库</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">E2E</div>
+          <div class="stat-v">27<small>/27</small></div>
+          <div class="stat-note">真实 Edge 全链路 · 0 控制台错误 · 390px 无横向溢出</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">Knowledge Base</div>
+          <div class="stat-v">107<small>食材</small></div>
+          <div class="stat-note">21 类功能 · 81 条替代边 · 14 道原型菜 · 21 项工艺</div>
+        </div>
+      </div>
+
+      <figure class="figure" style="margin-top:var(--s-7)">
+        <img src="assets/miseflow-safety.png" alt="MiseFlow 安全提示：鸭胸经典熟度 54–58°C 与 USDA 整块禽肉 63°C 建议的冲突" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.07</b><span>一个可核对的样例：波特酒缺失 → 红葡萄酒 + 白砂糖，功能覆盖 100%、风味接近 64%，B 级；同时直接提示 54–58°C 的经典熟度与 USDA 63°C 建议之间的真实冲突。</span></figcaption>
+      </figure>
+
+      <div class="mf-mobile-block" style="margin-top:var(--s-7)">
+        <div class="mf-mobile">
+          <figure class="figure">
+            <img src="assets/miseflow-mobile-home.png" alt="移动端 390px 宽的 MiseFlow 首页" width="780" height="1688">
+          </figure>
+          <figure class="figure">
+            <img src="assets/miseflow-mobile-analysis.png" alt="移动端 390px 宽的目标菜品分析页" width="780" height="1688">
+          </figure>
+        </div>
+        <p class="figcap"><b>FIG.08</b><span>390px 实宽：首页与分析页都按手机重排，不靠缩小桌面；导航 51px，溢出实测 0px。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">06 / Reflection</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">最该补的不是功能，是“有人真的做出来”</h2>
+        <p class="body-copy">我把很多力气花在“把系统讲清楚”：首页解释五个引擎，分析页把推理过程摊开。但用户只想知道今晚怎么做成这盘菜。项目里已经给了四个一键场景；这一版把它们放到案例第一张图，并删掉了“三种完全不同”“四个真实场景”这类说过头的文案。</p>
+        <p class="body-copy">更诚实的缺口：没有真人按方案实做，替代评分是否偏乐观未知；模型路径没在真实端点验证；三条路线在部分样例中收敛（鸭胸的时间、成本、替代几乎一样）。下一步先找 5 位不同技能用户实做、标定评分，再考虑扩菜品和接视觉模型。</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/miseflow-system.png" alt="MiseFlow 系统与边界页：引擎负责什么、模型负责什么、哪些尚未验证" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.09</b><span>系统与边界页：哪些由确定性引擎算、哪些是模型推断、哪些还没验证，都直接写在产品里。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--ink mf-try">
+    <div class="wrap">
+      <div class="eyebrow">Try it</div>
+      <h2 class="h-section" style="margin-top:var(--s-3)">看一遍，再自己走一遍</h2>
+      <p class="lede" style="max-width:34em;margin-top:var(--s-4)">45 秒真实运行：从首页载入“餐厅里那道鸭胸”，看差距、替代、三条路线与烹饪指导。无配音，所有画面都是实际引擎计算结果。</p>
+      <figure class="player" style="margin-top:var(--s-5)">
+        <video controls muted playsinline preload="metadata" poster="assets/miseflow-analysis.png" width="1440" height="900" aria-label="MiseFlow 45 秒运行演示：首页、差距分析、替代账本、三条路线、烹饪指导">
+          <source src="assets/miseflow-demo.mp4" type="video/mp4">
+          你的浏览器不支持视频标签，可下载 mp4 观看。
+        </video>
+        <figcaption class="figcap"><b>45s</b><span>完整走一遍：载入场景 → 差距矩阵 → 替代账本 → 三条路线 → 方案详情 → 烹饪指导。真实操作，无配音。</span></figcaption>
+      </figure>
+      <p class="small mf-note" style="margin-top:var(--s-4)">可运行版本需要 Node 24（本机已在运行）；作品集包里附了源码与运行说明。截图全部来自本机真实运行，不是设计稿。</p>
+      <div class="mf-cta">
+        <a class="btn btn--solid" href="assets/miseflow-source.zip">下载源码</a>
+        <a class="btn" href="export/张航畅_MiseFlow_案例_2026.pdf">下载案例 PDF</a>
+        <a class="btn" href="export/MiseFlow_作品说明.md">作品说明</a>
+      </div>
+      <div class="print-only" style="margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line)">
+        <p class="small">配套文件：8 页案例 PDF · 45 秒运行演示（MP4）· 17 张真实运行截图 · 源码与测试记录。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="案例翻页">
+      <a href="case-planfit.html">
+        <span class="k">Previous Case</span>
+        <span class="v">← PLANFIT · 计划可行性审计</span>
+      </a>
+      <a href="home.html">
+        <span class="k">Next</span>
+        <span class="v">作品集首页 →</span>
+      </a>
+    </nav>
+  </div>
+
+</main>
+
+﻿<footer class="legacy-foot">
+  <div class="legacy-foot__in">
+    <span>张航畅 · 作品集 · 2026</span>
+    <span><a href="home.html#work-miseflow">← 返回作品集</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
+  </div>
+</footer>
+
+<style>
+  .site-foot {
+    background: var(--c-ink);
+    color: var(--c-inv-text);
+    padding: var(--s-9) 0 var(--s-7);
+    border-top: 1px solid var(--c-inv-line-2);
+  }
+  .site-foot .site-foot__in { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+  .site-foot .site-foot__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-bottom: var(--s-6);
+    border-bottom: 1px solid var(--c-inv-line);
+  }
+  .site-foot .site-foot__name { display: flex; flex-direction: column; gap: var(--s-2); }
+  .site-foot .site-foot__mark { font-size: clamp(30px, 4vw, 48px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+  .site-foot .site-foot__latin { font-family: var(--f-latin); font-size: var(--fs-12); letter-spacing: .28em; color: var(--c-gold); }
+  .site-foot .site-foot__claim { max-width: 30em; font-size: var(--fs-14); line-height: 1.8; color: var(--c-inv-2); }
+  .site-foot .site-foot__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-5);
+    padding: var(--s-6) 0;
+    border-bottom: 1px solid var(--c-inv-line);
+    font-size: var(--fs-14);
+  }
+  .site-foot .site-foot__grid .k {
+    display: block;
+    font-family: var(--f-latin);
+    font-size: var(--fs-12);
+    letter-spacing: .2em;
+    color: var(--c-gold);
+    margin-bottom: var(--s-2);
+  }
+  .site-foot .site-foot__grid a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 2px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .site-foot .site-foot__grid a:hover { border-bottom-color: var(--c-gold); }
+  .site-foot .site-foot__note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+    font-size: var(--fs-12);
+    line-height: 1.7;
+    color: var(--c-inv-muted);
+  }
+  .site-foot .site-foot__note p { max-width: 44em; }
+  .site-foot .site-foot__cc { letter-spacing: .06em; }
+  @media (max-width: 860px) {
+    .site-foot .site-foot__grid { grid-template-columns: 1fr 1fr; }
+    .site-foot { padding-top: var(--s-8); }
+  }
+</style>
+
+</body>
+</html>

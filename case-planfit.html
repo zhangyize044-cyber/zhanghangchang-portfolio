@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLANFIT · 让计划先过一遍现实 · 张航畅作品集</title>
+<meta name="dsh-design" content="web">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="print.css">
+<link rel="stylesheet" href="case-shell.css">
+<style>
+  .case-hero__media img { object-position: 50% 16%; }
+  .pf-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .pf-three .figure + .figure { margin-top: 0; }
+  .pf-three img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; }
+  .pf-mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); max-width: 540px; }
+  .pf-mobile .figure + .figure { margin-top: 0; }
+  .pf-mobile img { width: 100%; height: auto; }
+  .pf-fig-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .pf-fig-row .figure + .figure { margin-top: 0; }
+  .pf-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .print-only { display: none; }
+  @media (max-width: 1024px) {
+    .pf-three { grid-template-columns: 1fr; }
+    .pf-fig-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .case-hero__media { height: 68mm !important; }
+    .case-hero__media::after { display: none !important; }
+    .case-hero__inner { margin-top: 0 !important; padding: 6mm 0 0 !important; }
+    .case-hero h1 { color: var(--c-ink) !important; }
+    .case-hero__sub { color: var(--c-text-2) !important; }
+    .case-hero__no { color: var(--c-gold-deep) !important; }
+    .pf-three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .pf-fig-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .pf-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: none !important; }
+    .figure img { max-height: none !important; height: auto !important; object-fit: contain !important; }
+    .pf-three img { max-height: 55mm !important; object-fit: cover !important; }
+    .pf-mobile { max-width: 55% !important; }
+    .player { display: none !important; }
+    .print-only { display: block !important; }
+    .pf-20s-link { display: none !important; }
+    .section { padding: 6mm 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="legacy-top">
+  <div class="legacy-top__in">
+    <a class="legacy-top__brand" href="home.html">张航畅 <span>ZHANG HANGCHANG</span></a>
+    <nav class="legacy-top__nav" aria-label="作品集导航">
+      <a href="home.html#work-planfit">← 返回作品集</a>
+    </nav>
+  </div>
+</header>
+
+<div class="case-hero" role="region" aria-label="案例封面">
+  <div class="case-hero__media">
+    <img src="assets/planfit-overview.png" alt="PLANFIT 计划总览：可行性评分 19/100，结论不可行，时间缺口 10 小时 2 分" width="1440" height="900">
+  </div>
+  <div class="wrap">
+    <div class="case-hero__inner">
+      <div class="case-hero__no">Case 06 / Product Design</div>
+      <h1>PLANFIT · 让计划先过一遍现实</h1>
+      <p class="case-hero__sub">自命题产品，2026。在你开始执行之前，先算清这份计划放不放得下、差多少、差在哪，再给出可逐条接受或拒绝的修复提案。</p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="meta-grid">
+        <div>
+          <span class="meta-k">Role</span>
+          <span class="meta-v">研究 / 策略 / 交互 / 视觉 / 前端实现 / 测试</span>
+        </div>
+        <div>
+          <span class="meta-k">Timeline</span>
+          <span class="meta-v">2026 · 自命题</span>
+        </div>
+        <div>
+          <span class="meta-k">Deliverable</span>
+          <span class="meta-v">可运行 Web 应用 · 设计系统 · 研究记录</span>
+        </div>
+        <div>
+          <span class="meta-k">Tools</span>
+          <span class="meta-v">React 18 · TypeScript · Vite；AI 辅助检索、代码草稿与独立审查</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">01 / Background</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">不是再做一个排程器</h2>
+        <p class="body-copy">我见过太多排得满满当当、第三天就作废的周计划。问题常常不是不自律：估时太短、准备与切换没算、单日塞太满、依赖没理顺。</p>
+        <p class="body-copy">自动排程工具替你把任务放进日历；我想回答更早的问题——你自己排的这份计划，按真实容量算，到底行不行？</p>
+        <div class="verdict">
+          <div>
+            <p>“PLANFIT audits your plan before reality does.”</p>
+            <p class="small" style="margin-top:var(--s-3)">先审计计划，再让现实给答案。</p>
+          </div>
+        </div>
+      </div>
+      <figure class="figure">
+        <img src="assets/planfit-landing.png" alt="PLANFIT 落地页：主张、机制与载入示例按钮" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.01</b><span>落地页。主张、机制和“载入示例”在同一屏，两分钟能走完一次审计闭环。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="wrap split split--reverse">
+      <div>
+        <div class="eyebrow">02 / Problem</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">先承认：竞品已经做了很多</h2>
+        <p class="body-copy">抓了 6 家头部产品、12 个官方来源后，我发现 Morgen 已经有容量评估、逾期高亮、+20% 估时上浮和预览确认。</p>
+        <p class="body-copy">我放弃了“竞品没有容量意识”的初稿，改找真正的空位：没有产品把“用户自己排的整份计划”当审计对象，给出可复算的诊断。</p>
+        <p class="body-copy">约束：一个人、零预算；没有真实用户数据；不接日历、不做账号、数据不上传。</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/planfit-analysis.png" alt="PLANFIT 计划分析：工作量构成与每日负荷，原始估时 29 小时 30 分，有效工作 42 小时 2 分" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.02</b><span>分析页。同样 9 个任务，原始估时 29h30m；计入准备、切换与置信上浮后是 42h02m，多出来的 12h32m 就是被低估的部分。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">03 / Direction</div>
+          <h2 class="h-section">定位被证据改写，视觉被自己推翻</h2>
+        </div>
+        <p class="lede" style="max-width:26em">竞品研究否掉了我的第一版定位；一轮自查只给我的视觉打了 13/20，我又重做了整套方向。</p>
+      </div>
+
+      <div class="pf-three">
+        <figure class="figure">
+          <img src="assets/planfit-proposal-a.png" alt="视觉提案 A：精密仪器方向，仪表环、刻度尺与台账行" width="1440" height="1826">
+          <figcaption class="figcap"><b>A · 选用</b><span>精密仪器：仪表环、刻度尺、台账行。</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/planfit-proposal-b.png" alt="视觉提案 B：编辑式极简方向" width="1440" height="2038">
+          <figcaption class="figcap"><b>B · 否</b><span>编辑式极简：好看，但把数据挤成了配角。</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/planfit-proposal-c.png" alt="视觉提案 C：暗色数字控制台方向" width="1440" height="1213">
+          <figcaption class="figcap"><b>C · 否</b><span>暗色控制台：第一眼很“AI 产品”，和轻量友好相悖。</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="body-copy" style="margin-top:var(--s-5)">选 A 不是因为它最像趋势——仪表环、刻度尺、斜纹缓冲能把“缺口、容量、预留”画成同一套刻度。校准仪的隐喻从此贯穿图表、徽标和留白。</p>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 / Solution</div>
+          <h2 class="h-section">把“行不行”算成一个可以复算的数</h2>
+        </div>
+        <p class="lede" style="max-width:26em">三个决定：整份计划是审计对象；每个数字能展开复算；修复必须先被接受。</p>
+      </div>
+
+      <div class="pf-fig-row">
+        <figure class="figure">
+          <img src="assets/planfit-overview.png" alt="计划总览：结论、缺口、评分与每日负荷" width="1440" height="900">
+          <figcaption class="figcap"><b>FIG.03</b><span>总览：先给结论、缺口与评分，再给每日负荷。坏消息必须带着出口。</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/planfit-risks.png" alt="风险诊断：第一条风险的计算依据已展开" width="1440" height="900">
+          <figcaption class="figcap"><b>FIG.04</b><span>风险：每条结论都能展开输入、公式与数字，当场复算。</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="steps" style="margin-top:var(--s-6)">
+        <div class="step">
+          <span class="step__no">A1–A4</span>
+          <span class="step__t">算清楚</span>
+          <span class="step__d">有效耗时 = 估时 × 置信系数 + 准备 + 每次切换；容量扣掉固定安排与缓冲；Kahn 拓扑 + 贪心排程。</span>
+        </div>
+        <div class="step">
+          <span class="step__no">A5–A8</span>
+          <span class="step__t">说清楚</span>
+          <span class="step__d">截止 slack 分级、可解释评分、启发式修复（界面明示非全局最优）、逐条预览与撤销。</span>
+        </div>
+      </div>
+
+      <figure class="figure" style="margin-top:var(--s-6)">
+        <img src="assets/planfit-repair.png" alt="计划修复：移动、拆分、降缓冲、扩容量提案与接受拒绝按钮" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.05</b><span>修复页：每条提案用“改前 → 改后”两列写明代价，由你接受或拒绝；锁定任务与固定安排不会被移动。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">05 / Evidence</div>
+          <h2 class="h-section">能复跑，才算证据</h2>
+        </div>
+        <p class="lede" style="max-width:26em">不是“感觉很顺”，是能在另一台电脑上复现的数字。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-k">Unit Tests</div>
+          <div class="stat-v">74<small>/74</small></div>
+          <div class="stat-note">类型检查 0 错 · ESLint 0 错</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">E2E</div>
+          <div class="stat-v">33<small>/33</small></div>
+          <div class="stat-note">真实浏览器全链路 · 零运行时错误</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">Production Build</div>
+          <div class="stat-v">80<small>KB gzip</small></div>
+          <div class="stat-note">JS 244 KB → gzip 80 KB</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">Screenshots</div>
+          <div class="stat-v">16<small>张</small></div>
+          <div class="stat-note">1440 / 390 两档 · 重新实拍</div>
+        </div>
+      </div>
+
+      <div style="margin-top:var(--s-7)">
+        <div class="pf-mobile">
+          <figure class="figure">
+            <img src="assets/planfit-m-overview.png" alt="移动端 390px 计划总览：缺口 10 小时 2 分单行显示" width="390" height="844">
+          </figure>
+          <figure class="figure">
+            <img src="assets/planfit-m-repair.png" alt="移动端 390px 计划修复页" width="390" height="844">
+          </figure>
+        </div>
+        <p class="figcap"><b>FIG.06</b><span>移动端不是缩小的桌面：底部导航、全屏抽屉、修复吸附栏为底栏让位；390px 实测无横向溢出，触摸目标 44px。</span></p>
+      </div>
+
+      <figure class="figure" style="margin-top:var(--s-6)">
+        <img src="assets/planfit-report.png" alt="PLANFIT 审计报告弹窗：结论、四项指标、风险诊断与修复建议" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.07</b><span>审计报告：结论、四项指标、全部诊断与修复建议可打印 / 另存为 PDF；发给别人时不用截图拼长图。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">06 / Reflection</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">自动化全绿之后，我才看见的问题</h2>
+        <p class="body-copy">交稿前我又看了一遍截图和真机：移动端最大的数字“10 小时 2 分”断成两行；顶栏按钮挤到竖排；几张截图抓在动画半途；单文件版还丢了品牌字体。自动断言全过，不等于作品能交。</p>
+        <p class="body-copy">我补了视口截图、390px 实宽和字体内联校验，把大数字压回 31px 一行。更诚实的缺口是：没有一手用户验证，H1–H10 目前只是假设；修复是启发式的，不保证最优。下一步是估时校准与只读 ICS 导入。</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/planfit-dark.png" alt="PLANFIT 暗色主题下的计划总览" width="1440" height="900">
+        <figcaption class="figcap"><b>FIG.08</b><span>暗色总览。补上的应用外壳：命令面板、快捷键与暗色主题；好看之前，先让状态栏和焦点可见。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--ink pf-try">
+    <div class="wrap">
+      <div class="eyebrow">Try it</div>
+      <h2 class="h-section" style="margin-top:var(--s-3)">看一遍，再自己走一遍</h2>
+      <p class="lede" style="max-width:34em;margin-top:var(--s-4)">完整演示 87 秒：章节字幕、无配音。也可以直接打开产品——无需安装、无需账号，数据只存在你的浏览器里。</p>
+      <figure class="player" style="margin-top:var(--s-5)">
+        <video controls muted playsinline preload="metadata" poster="assets/planfit-overview.png" width="1440" height="900" aria-label="PLANFIT 完整演示：落地页、总览、计划构建、计划分析、风险诊断、计划修复、设置、命令面板、暗色主题与审计报告">
+          <source src="assets/planfit-demo-full.mp4" type="video/mp4">
+          你的浏览器不支持视频标签，可下载 mp4 观看。
+        </video>
+        <figcaption class="figcap"><b>87s</b><span>完整走一遍：载入示例 → 总览 → 计划构建 → 计划分析 → 风险诊断 → 计划修复（含“评分升、缺口也升”的警示）→ 设置 → 命令面板 / 暗色 / 快捷键 → 审计报告。真实操作，无配音。</span></figcaption>
+      </figure>
+      <p class="small pf-20s-link" style="margin-top:var(--s-3)"><a href="assets/planfit-demo-20s.mp4" style="color:var(--c-gold);border-bottom:1px solid currentColor">只看 20 秒速览版 →</a></p>
+      <div class="pf-cta">
+        <a class="btn btn--solid" href="assets/planfit-demo.html">打开可运行版本</a>
+        <a class="btn" href="export/张航畅_PLANFIT_案例_2026.pdf">下载案例 PDF</a>
+        <a class="btn" href="assets/planfit-source.zip">下载源码</a>
+      </div>
+      <div class="print-only" style="margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line)">
+        <p class="small">配套文件：8 页案例 PDF · 完整演示 87 秒（MP4，章节字幕、无配音）· 20 秒速览（MP4）· 可体验版 HTML · 19 张截图 · 源码。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="案例翻页">
+      <a href="case-perfume.html">
+        <span class="k">Previous Case</span>
+        <span class="v">← AURA · 香水瓶三视图</span>
+      </a>
+      <a href="case-miseflow.html">
+        <span class="k">Next Case</span>
+        <span class="v">MiseFlow 味径 →</span>
+      </a>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="legacy-foot">
+  <div class="legacy-foot__in">
+    <span>张航畅 · 作品集 · 2026</span>
+    <span><a href="home.html#work-planfit">← 返回作品集</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
+  </div>
+</footer></body>
+</html>

@@ -1,0 +1,86 @@
+/* 已有案例页的轻量公共页头 / 页脚；只替换旧 c-site-nav 与 c-site-footer 的空白位。 */
+
+.legacy-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  border-bottom: 1px solid var(--c-inv-line-2);
+  background: var(--c-ink);
+  color: var(--c-inv-text);
+}
+
+.legacy-top__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  height: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.legacy-top__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  color: var(--c-inv-text);
+  font-size: var(--fs-16);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.legacy-top__brand span {
+  color: var(--c-gold);
+  font-family: var(--f-latin);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  letter-spacing: .18em;
+}
+
+.legacy-top__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.legacy-top__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-inv-2);
+  font-size: var(--fs-12);
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+
+.legacy-top__nav a:hover { color: var(--c-gold); }
+
+.legacy-foot {
+  padding: var(--s-7) 0 var(--s-6);
+  background: var(--c-ink);
+  color: var(--c-inv-muted);
+  font-size: var(--fs-12);
+  line-height: 1.8;
+}
+
+.legacy-foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.legacy-foot a { color: var(--c-gold); text-decoration: none; }
+.legacy-foot a:hover { color: var(--c-inv-text); }
+
+@media (max-width: 640px) {
+  .legacy-top__brand span { display: none; }
+  .legacy-top__nav { gap: var(--s-4); }
+}

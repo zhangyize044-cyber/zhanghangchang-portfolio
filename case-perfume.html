@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA · 香水瓶三视图｜张航畅作品集</title>
+<meta name="description" content="AURA · AMBER NO.01 自命题虚拟品牌香水瓶的 Blender 参数化建模三视图，附可下载 .blend 与 Python 建模脚本。">
+<meta name="dsh-design" content="web">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="collection case-page">
+<a class="skip-link" href="#object">跳到正文</a>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <a class="masthead__brand" href="home.html">张航畅<span class="masthead__latin">ZHANG HANGCHANG</span></a>
+    <span class="masthead__folio">作品集 · 2026</span>
+    <nav class="masthead__nav" aria-label="案例页导航">
+      <a href="home.html#work-perfume-bottle">← 返回作品集</a>
+      <a href="home.html#index">总目</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <p class="case-kicker">AURA · AMBER NO.01 / 3D Modeling</p>
+      <h1>香水瓶<br>三视图</h1>
+      <p class="case-hero__lede">这是 AURA · AMBER NO.01 自命题虚拟品牌香水的建模三视图。在 Blender 里把瓶身、瓶肩、瓶盖与内胆做成可旋转的结构，再从正面、侧面、俯视重新认识它。</p>
+      <div class="case-hero__meta">
+        <span><b>品牌</b>AURA · AMBER NO.01（自命题虚拟品牌）</span>
+        <span><b>形式</b>Blender 参数化放样 / 三视图</span>
+        <span><b>输出</b>2400×1350</span>
+      </div>
+      <figure class="case-hero-figure">
+        <a href="assets/collection/aura-perfume-three-view.jpg" target="_blank" rel="noopener" aria-label="打开 AURA 香水瓶三视图原图"><img src="assets/collection/aura-perfume-three-view.jpg" alt="AURA · AMBER NO.01 香水瓶的三视图：左侧为正视，中间为侧视，右侧为俯视" width="2000" height="1125"></a>
+      </figure>
+    </div>
+  </header>
+
+  <nav class="case-toc" aria-label="案例目录">
+    <div class="wrap case-toc__in">
+      <a href="#object">01 / 为什么是这只瓶子</a>
+      <a href="#views">02 / 三个视角</a>
+      <a href="#source">03 / 模型与源文件</a>
+      <a href="#reflect">04 / 回头看</a>
+    </div>
+  </nav>
+
+  <section class="case-section" id="object">
+    <div class="wrap">
+      <div class="case-grid case-grid--wide">
+        <div>
+          <p class="case-kicker">01 / 为什么是这只瓶子</p>
+          <h2>光走过的地方，<br>需要先有一个真实的瓶身。</h2>
+          <div class="case-prose" style="margin-top:var(--s-5)">
+            <p>AURA 的出发点是“光只有一个方向”。从香水视觉开始，这个品牌一直在处理玻璃、折射和透光；当画面从正面走到侧面，只靠平面上的光影就不够了。</p>
+            <p>所以我把这只瓶子重新做成三维模型：瓶肩怎么收、瓶底有多厚、玻璃外壁与内胆隔多远、金属瓶盖如何压住瓶口。只有这些关系成立，光才有地方发生。</p>
+          </div>
+        </div>
+        <figure class="case-figure case-figure--dark">
+          <a href="assets/aura-kv2.jpg" target="_blank" rel="noopener"><img src="assets/aura-kv2.jpg" alt="AURA · AMBER NO.01 终版主视觉：深棕背景中的香水瓶与品牌字" width="1122" height="1402" loading="lazy"></a>
+          <figcaption><b>同一个品牌</b>AURA 的平面主视觉。香水瓶三视图为它补上另一面：不只是“看起来像”，而是能在不同角度下说明它是什么。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section case-section--paper" id="views">
+    <div class="wrap">
+      <div class="case-section__head">
+        <div><p class="case-kicker">02 / 三个视角</p><h2>正面看轮廓，<br>侧面看厚度，俯视看关系。</h2></div>
+        <p>平面图里可以藏住的地方，在三维里都会见面。点击下面的视角，看同一只瓶子在三个方向里的状态。</p>
+      </div>
+
+      <div class="tabgroup" data-tabs>
+        <div class="tabbar" role="tablist" aria-label="香水瓶的三个视角">
+          <button class="tab" type="button" role="tab" id="perfume-tab-1" aria-controls="perfume-panel-1" aria-selected="true">01 正视 FRONT</button>
+          <button class="tab" type="button" role="tab" id="perfume-tab-2" aria-controls="perfume-panel-2" aria-selected="false">02 侧视 SIDE</button>
+          <button class="tab" type="button" role="tab" id="perfume-tab-3" aria-controls="perfume-panel-3" aria-selected="false">03 俯视 TOP</button>
+        </div>
+        <div class="tabpanel artifact-panel" id="perfume-panel-1" role="tabpanel" aria-labelledby="perfume-tab-1">
+          <figure class="case-figure"><a href="assets/collection/aura-perfume-front.jpg" target="_blank" rel="noopener"><img src="assets/collection/aura-perfume-front.jpg" alt="香水瓶正视渲染：透明外瓶、琥珀色内胆、银色瓶盖与瓶肩过渡" width="1300" height="1300" loading="lazy"></a></figure>
+          <div class="artifact-panel__copy">
+            <p class="case-kicker">FRONT</p>
+            <h3>瓶肩与内胆的正面比例</h3>
+            <p>透明外壁把琥珀色内胆包在中间。瓶肩从宽阔的矩形瓶身向瓶盖收拢，厚底与侧壁的转折在正视里首先被看到。</p>
+            <p>这是三视图的主视角，也是品牌 KV 里最接近观者的那一面。</p>
+          </div>
+        </div>
+        <div class="tabpanel artifact-panel" id="perfume-panel-2" role="tabpanel" aria-labelledby="perfume-tab-2" hidden>
+          <figure class="case-figure"><a href="assets/collection/aura-perfume-side.jpg" target="_blank" rel="noopener"><img src="assets/collection/aura-perfume-side.jpg" alt="香水瓶侧视渲染：窄侧面、玻璃厚度与内胆的纵向比例" width="1300" height="1300" loading="lazy"></a></figure>
+          <div class="artifact-panel__copy">
+            <p class="case-kicker">SIDE</p>
+            <h3>厚度，和内外之间的距离</h3>
+            <p>转到侧面，瓶身变窄，玻璃壁厚和内胆的位置更清楚。正面看到的流线，在侧面必须仍然成立。</p>
+            <p>我把这个视角单独留出来，是为了检查瓶肩到瓶底的体量变化，而不是只让模型“正面好看”。</p>
+          </div>
+        </div>
+        <div class="tabpanel artifact-panel" id="perfume-panel-3" role="tabpanel" aria-labelledby="perfume-tab-3" hidden>
+          <figure class="case-figure"><a href="assets/collection/aura-perfume-top.jpg" target="_blank" rel="noopener"><img src="assets/collection/aura-perfume-top.jpg" alt="香水瓶俯视渲染：八边形瓶盖与圆角瓶身、内胆的同轴关系" width="1300" height="1300" loading="lazy"></a></figure>
+          <div class="artifact-panel__copy">
+            <p class="case-kicker">TOP</p>
+            <h3>瓶盖、瓶颈与瓶肩的同轴关系</h3>
+            <p>俯视最容易看出结构的关系：八边形瓶盖居中压住瓶颈，圆角矩形的瓶肩在外圈展开，内胆的轮廓落在中间。</p>
+            <p>这一视也暴露了平面渲染里看不见的细节：没有对齐，整个瓶子的重心就会偏。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" id="source">
+    <div class="wrap">
+      <div class="case-section__head">
+        <div><p class="case-kicker">03 / 模型与源文件</p><h2>不是一张图，<br>是一份可以打开继续改的模型。</h2></div>
+        <p>三视图来自 .blend 里的同一只瓶子。模型保留可编辑的几何与材质，配套 Python 脚本可以重跑；这里可以直接下载。</p>
+      </div>
+      <div class="case-grid case-grid--wide">
+        <div>
+          <dl class="case-facts" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">
+            <div><dt>2400×1350</dt><dd>三视图输出尺寸</dd></div>
+            <div><dt>3 个</dt><dd>正 / 侧 / 俯视角</dd></div>
+            <div><dt>2.0 MB</dt><dd>.blend 源文件</dd></div>
+          </dl>
+          <p class="case-prose" style="margin-top:var(--s-5)">下载后可以在 Blender 里旋转、换角度或继续改瓶身。随附的 <code>build_perfume.py</code> 是生成模型与材质的脚本，和渲染一起保留在这个项目里。</p>
+          <div class="case-link-row" style="margin-top:var(--s-5)">
+            <a class="case-download" href="assets/downloads/aura-perfume-three-view.blend" download>下载 Blender 源文件 <span>.blend</span></a>
+            <a class="case-download" href="assets/downloads/aura-perfume-build.py" download>下载建模脚本 <span>.py</span></a>
+          </div>
+        </div>
+        <figure class="case-figure case-figure--dark">
+          <a href="assets/aura-detail-glass.jpg" target="_blank" rel="noopener"><img src="assets/aura-detail-glass.jpg" alt="AURA 玻璃瓶身近景：厚玻璃侧壁、琥珀色液体与金属瓶颈" width="800" height="1200" loading="lazy"></a>
+          <figcaption><b>回到玻璃</b>建模服务的仍是 AURA 的材质判断：边缘高光、瓶底折射、液体分层。模型让这些判断有了更稳的空间基础。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section case-section--paper" id="reflect">
+    <div class="wrap">
+      <div class="case-grid case-grid--wide">
+        <div>
+          <p class="case-kicker">04 / 回头看</p>
+          <h2>三视图把“我觉得像”，<br>变成“这里必须对得上”。</h2>
+          <div class="case-prose" style="margin-top:var(--s-5)">
+            <p>只做正面主视觉时，很多结构可以靠光遮过去；转到侧面和俯视后，瓶肩、内胆、瓶盖的位置都必须有清楚的关系。建模让我反过来重新理解了之前那些玻璃高光。</p>
+            <p>下一步，我想把灯光和场景也做进同一个源文件，让它不只用来检查结构，也能直接承担 AURA 后续的品牌视觉。</p>
+          </div>
+          <div class="case-link-row">
+            <a href="case-aura.html">看 AURA 品牌视觉完整案例<span aria-hidden="true">→</span></a>
+            <a href="home.html#work-perfume-bottle">回到作品集<span aria-hidden="true">←</span></a>
+          </div>
+        </div>
+        <figure class="case-figure">
+          <a href="assets/collection/aura-perfume-three-view.jpg" target="_blank" rel="noopener"><img src="assets/collection/aura-perfume-three-view.jpg" alt="AURA 香水瓶的正视、侧视、俯视三视图全景" width="2000" height="1125" loading="lazy"></a>
+          <figcaption><b>三视图</b>正、侧、俯三张图来自同一个模型；没有分别画三张“看起来像”的图。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-end">
+    <div class="wrap case-end__in">
+      <span class="case-end__label">AURA · 香水瓶三视图 / 完</span>
+      <a href="home.html#work-perfume-bottle">返回作品集 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colophon__in">
+      <span><b>张航畅 · 作品集 · 2026</b><br>AURA · AMBER NO.01 香水瓶三视图</span>
+      <span class="colophon__contact"><a href="mailto:3976909320@qq.com">3976909320@qq.com</a><br><a href="tel:13582130939">135 8213 0939</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="case-tabs.js"></script>
+</body>
+</html>

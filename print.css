@@ -1,0 +1,82 @@
+/* ===========================================================
+   打印 / PDF：A4 竖版，一屏一页
+   只在这里处理分页，不改页面结构。
+   =========================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 210mm;
+    background: #fff;
+    font-size: 10.5pt;
+  }
+
+  /* 网页按 1280 宽排的版，直接塞进 A4 会变成 50 页；
+     打印时整体缩到 0.7，内容按 1134 宽重排后落在 A4 上。 */
+  body {
+    zoom: .7;
+    width: 1134px;
+  }
+
+  .site-nav,
+  .site-foot,
+  .btn,
+  .pager { display: none !important; }
+
+  .hero,
+  .case-hero { padding-top: 0 !important; }
+
+  .wrap { max-width: none; padding: 0 16mm; }
+
+  .section { padding: 10mm 0; }
+
+  .section-head { margin-bottom: 7mm; }
+
+  /* 图片限高，避免一张图吃掉整页 */
+  .figure img { max-height: 112mm; object-fit: cover; }
+
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+
+  .print-page {
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-page:last-of-type { break-after: auto; page-break-after: auto; }
+
+  .avoid-break,
+  .figure,
+  .stat,
+  .step,
+  .verdict { break-inside: avoid; page-break-inside: avoid; }
+
+  img { box-shadow: none !important; }
+
+  .figure--cover img { max-height: 150mm; }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* 深色区在 PDF 里会糊，打印时改浅底深字 */
+  .section--ink,
+  .hero,
+  .case-hero {
+    background: #fff !important;
+    color: #171614 !important;
+  }
+  .section--ink .lede,
+  .section--ink .body-copy,
+  .section--ink .stat-note,
+  .section--ink .small { color: #4C463E !important; }
+  .section--ink .eyebrow,
+  .section--ink .stat-k,
+  .section--ink .step__no { color: #9C8244 !important; }
+  .case-hero__media,
+  .hero__media { max-height: 120mm; }
+
+  .h-display { font-size: 26pt; }
+  .h-section { font-size: 18pt; }
+  .case-hero h1 { font-size: 24pt; }
+  .stat-v { font-size: 20pt; }
+}

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点将 · AI 漫剧分镜 · 张航畅作品集</title>
+<meta name="dsh-design" content="web">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="print.css">
+<link rel="stylesheet" href="case-shell.css">
+<style>
+  /* 本页没有成片，首屏用时间轴代替照片——不伪造画面 */
+  .case-hero--typo { padding-bottom: var(--s-8); }
+  .case-hero--typo .case-hero__inner { margin-top: 0; padding-top: var(--s-8); }
+
+  .timeline { margin-top: var(--s-7); }
+  .timeline__ruler {
+    display: grid;
+    grid-template-columns: repeat(30, 1fr);
+    gap: 0;
+    height: 22px;
+    border-bottom: 1px solid var(--c-inv-line);
+    position: relative;
+  }
+  .timeline__ruler i {
+    display: block;
+    border-left: 1px solid var(--c-inv-line-2);
+  }
+  .timeline__ruler i:nth-child(5n + 1) { border-left-color: var(--c-inv-line); }
+  .timeline__segs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: var(--s-3);
+  }
+  .seg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    background: rgba(237, 231, 220, .05);
+    border-top: 2px solid var(--c-gold);
+  }
+  .seg b { font-family: var(--f-latin); font-size: var(--fs-11); letter-spacing: .16em; color: var(--c-gold); }
+  .seg span { font-size: var(--fs-11); color: var(--c-inv-muted); letter-spacing: .04em; }
+  .timeline__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+    margin-top: var(--s-4);
+    font-size: var(--fs-12);
+    color: var(--c-inv-muted);
+    letter-spacing: .04em;
+  }
+  .timeline__foot b { color: var(--c-gold); font-family: var(--f-latin); font-weight: 500; letter-spacing: .12em; margin-right: 6px; }
+
+  /* 分镜表 */
+  .board {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: var(--fs-12);
+    line-height: 1.65;
+  }
+  .board th {
+    text-align: left;
+    padding: var(--s-3) var(--s-3) var(--s-3) 0;
+    border-bottom: 1px solid var(--c-line);
+    font-family: var(--f-latin);
+    font-size: var(--fs-11);
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    white-space: nowrap;
+  }
+  .board td {
+    vertical-align: top;
+    padding: var(--s-4) var(--s-3) var(--s-4) 0;
+    border-bottom: 1px solid var(--c-line-soft);
+    color: var(--c-text-2);
+  }
+  .board tr:hover td { background: var(--c-paper-2); }
+  .board .shot { font-family: var(--f-latin); font-variant-numeric: tabular-nums; color: var(--c-text); white-space: nowrap; }
+  .board .shot b { display: block; font-size: var(--fs-16); color: var(--c-gold-deep); letter-spacing: .04em; }
+  .board .shot span { font-size: var(--fs-11); color: var(--c-muted); }
+  .board .len { font-family: var(--f-latin); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c-text); }
+  .board .lock { font-size: var(--fs-12); color: var(--c-gold-deep); }
+  .board .sound { font-size: var(--fs-12); color: var(--c-muted); }
+  .board-wrap { overflow-x: auto; }
+
+  /* 资产顺序 */
+  .asset-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+  }
+  .asset-flow > div {
+    padding: var(--s-4);
+    border: 1px solid var(--c-line);
+    background: var(--c-paper-2);
+  }
+  .asset-flow b { display: block; font-family: var(--f-latin); font-size: var(--fs-14); letter-spacing: .1em; margin-bottom: var(--s-2); }
+  .asset-flow span { font-size: var(--fs-12); color: var(--c-text-2); line-height: 1.7; }
+
+  .rules { display: grid; gap: var(--s-4); }
+  .rule {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: var(--s-3);
+    font-size: var(--fs-14);
+    line-height: 1.75;
+    color: var(--c-text-2);
+  }
+  .rule i { font-family: var(--f-latin); font-style: normal; color: var(--c-gold-deep); font-size: var(--fs-12); letter-spacing: .1em; padding-top: 3px; }
+  .rule b { color: var(--c-text); }
+
+  .neg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .neg-chips span {
+    font-size: var(--fs-12);
+    padding: 4px 10px;
+    border: 1px solid var(--c-line);
+    color: var(--c-text-2);
+    background: var(--c-paper);
+  }
+
+  .degrade { border-top: 1px solid var(--c-line); }
+  .degrade div {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: var(--s-5);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--c-line-soft);
+    font-size: var(--fs-14);
+    line-height: 1.7;
+  }
+  .degrade b { color: var(--c-text); font-weight: 600; }
+  .degrade span { color: var(--c-text-2); }
+
+  /* 深色区里的降级表要换成浅色字，否则黑底黑字 */
+  .section--ink .degrade { border-top-color: var(--c-inv-line); }
+  .section--ink .degrade div { border-bottom-color: var(--c-inv-line-2); }
+  .section--ink .degrade b { color: var(--c-inv-text); }
+  .section--ink .degrade span { color: var(--c-inv-2); }
+
+  @media (max-width: 900px) {
+    .timeline__segs { grid-template-columns: repeat(2, 1fr); }
+    .asset-flow { grid-template-columns: 1fr 1fr; }
+    .degrade div { grid-template-columns: 1fr; gap: var(--s-1); }
+    .board { font-size: 12px; min-width: 720px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="legacy-top">
+  <div class="legacy-top__in">
+    <a class="legacy-top__brand" href="home.html">张航畅 <span>ZHANG HANGCHANG</span></a>
+    <nav class="legacy-top__nav" aria-label="作品集导航">
+      <a href="home.html#work-jiang">← 返回作品集</a>
+    </nav>
+  </div>
+</header>
+
+<div class="case-hero case-hero--typo" role="region" aria-label="案例封面">
+  <div class="wrap">
+    <div class="case-hero__inner">
+      <div class="case-hero__no">Case 03 / Storyboard · In Production</div>
+      <h1>点将</h1>
+      <p class="case-hero__sub">214 秒无对白漫剧，正定常山战鼓题材。鼓声不能让人不怕，它只告诉你：还有人在。<br>本片目前只有策划：剧本、分镜表、资产清单与执行单已写完，资产与镜头尚未开始制作。这里放的是生产件。</p>
+
+      <div class="timeline" aria-label="214 秒时间轴：七段每段不超过 30 秒">
+        <div class="timeline__ruler" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="timeline__segs">
+          <div class="seg"><b>SEG 01</b><span>0:00—0:30 安逸·教</span></div>
+          <div class="seg"><b>SEG 02</b><span>0:30—1:00 拒</span></div>
+          <div class="seg"><b>SEG 03</b><span>1:00—1:30 围城</span></div>
+          <div class="seg"><b>SEG 04</b><span>1:30—2:00 独敲·倒下</span></div>
+          <div class="seg"><b>SEG 05</b><span>2:00—2:30 接槌·空</span></div>
+          <div class="seg"><b>SEG 06</b><span>2:30—3:00 第一声回应</span></div>
+          <div class="seg"><b>SEG 07</b><span>3:00—3:25 余韵·今线</span></div>
+        </div>
+        <div class="timeline__foot">
+          <span><b>TOTAL</b>214 秒 / 3:34</span>
+          <span><b>UNIT</b>38 个生成单元 + 2 张片尾卡</span>
+          <span><b>ROWS</b>40 行分镜，时码零断点</span>
+          <span><b>ASSET</b>资产清单 18 张 / 19 卡位（未出图）</span>
+          <span><b>CARD</b>3:25—3:34 片尾卡</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="meta-grid">
+        <div>
+          <span class="meta-k">Format</span>
+          <span class="meta-v">16:9 · 24fps · 1920×1080 · 无对白</span>
+        </div>
+        <div>
+          <span class="meta-k">Role</span>
+          <span class="meta-v">编剧 / 分镜 / 资产清单 / 声画锁定</span>
+        </div>
+        <div>
+          <span class="meta-k">Method</span>
+          <span class="meta-v">资产先锁 → 音频先于画面 → 分段验收</span>
+        </div>
+        <div>
+          <span class="meta-k">Status</span>
+          <span class="meta-v">分镜定稿 v3.0；七批生产待跑</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">01 / The Film</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">一段节奏，从伤口变成工具</h2>
+        <p class="body-copy">孙子恨"点将"这套鼓点，因为它把父亲叫上城墙再没回来。围城那夜，爷爷独自敲到倒下；孙子用同一套鼓点，把一座散了的城重新叫到一起。</p>
+        <p class="body-copy">三条不能改：<b>不演敌退、不确认爷爷生死、不让所有人站起</b>。爷爷到倒下都没有改变，没有遗言，也没有把谱交出去。这三条直接约束分镜：哪一镜能降级、哪一镜不能，按它们判断。</p>
+      </div>
+      <div class="verdict">
+        <div>
+          <p>"鼓声不能让人不怕，它只告诉你：还有人在。"</p>
+          <p class="small" style="margin-top:var(--s-3)">主题句 · 只此一句</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 / Asset First</div>
+          <h2 class="h-section">资产不锁，不进分镜</h2>
+        </div>
+        <p class="lede" style="max-width:26em">18 张资产、19 个卡位先列成清单与验收判据，一张没过就不写第一句分镜提示词。这一步最容易被跳过，也最贵——资产没锁，后面每一镜都在赌。</p>
+      </div>
+
+      <div class="asset-flow">
+        <div><b>D · 底图 3</b><span>定色定比例：13 色色卡、四人身高对比、鼓台夜场景母版</span></div>
+        <div><b>A · 角色 8</b><span>定脸定身高：爷爷 / 孙子 / 应答者 / 老妇人 / 父亲背影 / 群像 / 鼓队 / 婴儿</span></div>
+        <div><b>B · 场景 5</b><span>定空间定光：集市晨 / 城楼冷 / 鼓台夜 / 天边泛白 / 今线城台</span></div>
+        <div><b>C · 道具 3</b><span>定形制定质感：鼓与槌 / 红绸腰绸 / 钹锣枪碗</span></div>
+      </div>
+
+      <div style="height:var(--s-7)"></div>
+
+      <div class="split">
+        <div class="rules">
+          <div class="rule"><i>01</i><span><b>槌永远是一对两支。</b>全片鼓手双手各持一支；任何一张图出现"单手一支槌"，模型会照着这张图只画一支，后面 20 个击鼓镜全部返工。</span></div>
+          <div class="rule"><i>02</i><span><b>每个主要角色都要一张坐姿。</b>第 13 镜是横移群像，缺了坐姿，第 14 镜"拄鼓架起身"和第 19 镜"冲来"的人物就会凭空出现。</span></div>
+          <div class="rule"><i>03</i><span><b>应答者的位置只有两个：</b>空鼓右侧（站）／空鼓旁（坐）。他不站在鼓队里，只站在空鼓旁——前史靠这个位置成立。</span></div>
+          <div class="rule"><i>04</i><span><b>文件名一旦定下不许改。</b>分镜里写 <span class="num">@爷爷</span>，指的就是 <span class="num">A01_爷爷_正.png</span> 这一张脸；换图等于换人，已生成镜头全部作废。</span></div>
+        </div>
+        <figure class="figure">
+          <img src="assets/lingxu-concept.jpg" alt="国风角色概念资产：大殿危机场景，用于说明角色与场景资产的出图方式" width="1200" height="1600">
+          <figcaption class="figcap"><b>概念资产</b><span>另一条线《荒古灵墟录》的角色/场景概念资产。与本片用同一套"先出资产、再写分镜"的方法，此处仅作能力示例，不属《点将》成片画面。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">03 / Board</div>
+          <h2 class="h-section">分镜表（节选 4 行）</h2>
+        </div>
+        <p class="lede" style="max-width:24em">完整 40 行，含景别运镜、空间关系、音效、正向/负向提示词、连贯性与转场。表里没有"好看"这种词，全是可检查的约束。</p>
+      </div>
+
+      <div class="board-wrap">
+        <table class="board">
+          <colgroup>
+            <col style="width:88px">
+            <col style="width:46px">
+            <col style="width:150px">
+            <col>
+            <col style="width:138px">
+            <col style="width:22%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>镜号 / 时码</th>
+              <th>时长</th>
+              <th>景别 · 运镜</th>
+              <th>画面</th>
+              <th>声音</th>
+              <th>连贯性约束</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="shot"><b>05</b><span>0:16—0:20</span></td>
+              <td class="len">4s</td>
+              <td>中景 · 平视</td>
+              <td>爷爷在鼓台边让孙子站成叉腿挺胸的桩姿，按正他的肩，递过一对小号红漆鲤鱼槌（两支，一手一支）。</td>
+              <td class="sound">衣料摩擦</td>
+              <td class="lock">爷爷在右、孙子在左；后三镜不变，不越轴</td>
+            </tr>
+            <tr>
+              <td class="shot"><b>08</b><span>0:30—0:35</span></td>
+              <td class="len">5s</td>
+              <td>近景 · 正面切侧面</td>
+              <td>爷爷把孙子的手摊在膝上，用指节在掌心敲三下起拍；孙子手指先无意识跟了一下，随即脸色骤变。</td>
+              <td class="sound">三下掌心敲击、呼吸声</td>
+              <td class="lock">与 05、06 同侧；三下节奏是全场母题</td>
+            </tr>
+            <tr>
+              <td class="shot"><b>13</b><span>1:08—1:16</span></td>
+              <td class="len">8s</td>
+              <td>中景 · 一次连续横移，四个停留点</td>
+              <td>整排摆手"算了"；第二个人手掌悬空发抖、摆到一半停住；长矛一根根放倒；爷爷坐在鼓架旁双槌横膝，孙子坐在墙边低头。</td>
+              <td class="sound">低声叹息、长矛倒地、鼓槌放地</td>
+              <td class="lock">爷爷"坐着"是 14 镜起身的前置；孙子"坐着"是 19 镜冲来的来处</td>
+            </tr>
+            <tr>
+              <td class="shot"><b>21A</b><span>2:00—2:04</span></td>
+              <td class="len">4s</td>
+              <td>中近景 · 缓慢推近</td>
+              <td>孙子走向那面空鼓，从鼓边取下旧红绸系在腰间，打结，结滑了，再打一次——只这一个动作组。</td>
+              <td class="sound">红绸摩擦、结绳滑脱</td>
+              <td class="lock">应答者坐在左后方鼓边，不出声、不伸手</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:var(--s-4)">逐行校验：40 行时码连续、起点等于上一行终点、末时码 3:34；七段边界 0/30/60/90/120/150/180/205 全部落在镜头边界上。</p>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 / Sound &amp; Retake</div>
+          <h2 class="h-section">声音先于画面，返工有上限</h2>
+        </div>
+        <p class="lede" style="max-width:26em">同一套"咚 咚 咚 —"在全片出现六次，只改谁在敲、往哪个方向。落槌点误差要求不超过 2 帧。</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="steps">
+            <div class="step">
+              <span class="step__no">A</span>
+              <span class="step__t">先剪音轨，再对画面</span>
+              <span class="step__d">五段鼓按逐镜表剪成七段，标注每段起点；剪辑时先摆参考轨，再做混音。</span>
+            </div>
+            <div class="step">
+              <span class="step__no">B</span>
+              <span class="step__t">三处留白是设计</span>
+              <span class="step__d">1:48—2:10 的 22 秒静音、3:14—3:15.5 的 1.5 秒、0:00—0:03 的开场静音——空是主题的一部分，不是失误。</span>
+            </div>
+            <div class="step">
+              <span class="step__no">C</span>
+              <span class="step__t">单镜最多重出 3 次</span>
+              <span class="step__d">第 3 次不过就降级，不许第 4 次。降级不是失败：先保住主题，再保画面。</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:var(--s-3)">负向词表（节选）</div>
+          <div class="neg-chips">
+            <span>真人</span><span>写实照片</span><span>Q 版</span><span>皮克斯式圆润 3D</span>
+            <span>钹系红绸</span><span>单支鼓槌</span><span>单手空握</span><span>月光</span>
+            <span>红色天空</span><span>巨型大鼓</span><span>多余肢体</span><span>文字 / 水印 / Logo</span>
+          </div>
+          <p class="small" style="margin-top:var(--s-4)">负向串不是玄学：每一条都对应过往一次真实翻车。比如"单支鼓槌"写进负向，是因为一张错图会污染后面全部击鼓镜。</p>
+        </div>
+      </div>
+
+      <div style="height:var(--s-7)"></div>
+
+      <div class="eyebrow" style="margin-bottom:var(--s-3)">降级表（9 条中的 4 条）</div>
+      <div class="degrade">
+        <div><b>群像崩（多余肢体 / 脸糊）</b><span>人数从几十减到 8—10 人，改中景不露全脸；规模感用音效补。</span></div>
+        <div><b>钹手崩（钹穿手 / 多手指）</b><span>钹改为"举钹静止"，不做翻飞；翻飞用 0.5 秒特写单出。</span></div>
+        <div><b>只画出一支槌</b><span>该镜重出；连出 3 次仍单支，改"单手特写 + 另一支在画外"，并接受这一镜失分。</span></div>
+        <div><b>13 镜群像里找不到指定的人</b><span>拆成 4 个 2 秒固定镜，各拍一个停留点——少一点调度感，信息全保住。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">05 / Status</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">现在到哪一步</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step__no">✓</span>
+            <span class="step__t">已完成</span>
+            <span class="step__d">剧本定稿 v3.0（74KB）、40 行分镜表、18 张资产清单与出图判据、鼓点与声音锁定表、七批生产执行单、两轮评审记录（首轮 REVISE：blocker 3 / major 10 / minor 8，21 条已全部落地）。</span>
+          </div>
+          <div class="step">
+            <span class="step__no">→</span>
+            <span class="step__t">待完成</span>
+            <span class="step__d">鼓点授权音源、钹锣形制核验（需文化馆确认）、资产实出、七批生成、合成与混音。排期按 2027 年 5 月截止倒推。</span>
+          </div>
+          <div class="step">
+            <span class="step__no">!</span>
+            <span class="step__t">边界</span>
+            <span class="step__d">可验收的是 40 行分镜、18 张资产清单与判据、负向词表与降级表；资产与镜头尚未开始。</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="quote">"凡是写成'结果'的，AI 都画不出来。<br>'挽花失败'要写成'槌脱了手，又被他抓住'。"<small>动作剧本的写作原则 · 全片通用</small></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="案例翻页">
+      <a href="case-seasons.html">
+        <span class="k">Previous Case</span>
+        <span class="v">← 岁时集 · 山海团圆礼</span>
+      </a>
+      <a href="case-lingxiao.html">
+        <span class="k">Next Case</span>
+        <span class="v">正定天宁寺凌霄塔 →</span>
+      </a>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="legacy-foot">
+  <div class="legacy-foot__in">
+    <span>张航畅 · 作品集 · 2026</span>
+    <span><a href="home.html#work-jiang">← 返回作品集</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
+  </div>
+</footer></body>
+</html>

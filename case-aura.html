@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA AMBER NO.01 · 张航畅作品集</title>
+<meta name="dsh-design" content="web">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="print.css">
+<link rel="stylesheet" href="case-shell.css">
+<style>
+  .case-hero__media img { object-position: 50% 46%; }
+
+  .three-layer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .layer {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: var(--s-5) 0;
+    border-bottom: 1px solid var(--c-line-soft);
+  }
+  .layer:first-child { border-top: 1px solid var(--c-line); }
+  .layer__n { font-family: var(--f-latin); font-size: var(--fs-12); letter-spacing: .16em; color: var(--c-gold-deep); padding-top: 3px; }
+  .layer h3 { font-size: var(--fs-16); margin-bottom: var(--s-2); }
+  .layer p { font-size: var(--fs-14); line-height: 1.75; color: var(--c-text-2); }
+
+  .media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+
+  @media (max-width: 1024px) {
+    .three-layer { grid-template-columns: 1fr; gap: var(--s-6); }
+    .media-pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="legacy-top">
+  <div class="legacy-top__in">
+    <a class="legacy-top__brand" href="home.html">张航畅 <span>ZHANG HANGCHANG</span></a>
+    <nav class="legacy-top__nav" aria-label="作品集导航">
+      <a href="home.html#work-aura">← 返回作品集</a>
+    </nav>
+  </div>
+</header>
+
+<div class="case-hero" role="region" aria-label="案例封面">
+  <div class="case-hero__media">
+    <img src="assets/aura-hero.jpg" alt="AURA 香水无字主视觉：琥珀色玻璃瓶立于岩石上，暖光从左上方斜射" width="900" height="1126">
+  </div>
+  <div class="wrap">
+    <div class="case-hero__inner">
+      <div class="case-hero__no">Case 01 / Brand Visual</div>
+      <h1>AURA · AMBER NO.01</h1>
+      <p class="case-hero__sub">自命题香水品牌视觉。全组只用一束从左上 45° 斜射进来的暖光，把玻璃拆成三层分别控制——任何一层过强，玻璃就会变成塑料。</p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="meta-grid">
+        <div>
+          <span class="meta-k">Role</span>
+          <span class="meta-v">主视觉 / 精修 / 版式 / 延展</span>
+        </div>
+        <div>
+          <span class="meta-k">Tool</span>
+          <span class="meta-v">AI 生图 · Photoshop 非破坏精修</span>
+        </div>
+        <div>
+          <span class="meta-k">Iteration</span>
+          <span class="meta-v">9 轮迭代，5 版留档对照</span>
+        </div>
+        <div>
+          <span class="meta-k">Delivery</span>
+          <span class="meta-v">KV + 7 种媒介 + 案例页</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">01 / The Problem</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">AI 出的香水，为什么总像塑料</h2>
+        <p class="body-copy">香氛视觉已经饱和，能被记住的是光。AI 给的原始底版有三个硬伤：玻璃透而平、液体偏粉白、瓶底发浮。它画出了"玻璃"这个词，没画出玻璃在光里的反应。</p>
+        <p class="body-copy">我没有换工具，也没有反复抽卡。我把"像不像玻璃"拆成三条可以单独验收的判断，逐条压。</p>
+      </div>
+      <div class="verdict">
+        <div>
+          <p>玻璃拆成三层控制：边缘的勾形高光、瓶底的厚度折射、内部液体的透光分层。任何一层过强，玻璃就会变成塑料。</p>
+          <p class="small" style="margin-top:var(--s-3)">— 项目创作说明原文</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 / Control</div>
+          <h2 class="h-section">三层玻璃，逐条压</h2>
+        </div>
+        <p class="lede" style="max-width:24em">每一条都能在图上指出来：压之前是什么样，压之后是什么样。</p>
+      </div>
+
+      <div class="three-layer">
+        <div>
+          <div class="layer">
+            <span class="layer__n">01</span>
+            <div>
+              <h3>边缘勾形高光</h3>
+              <p>瓶身转角的高光要"细而连续"，能勾出厚玻璃的边。AI 容易给成一片亮带，看起来像塑料注塑件的反光。</p>
+            </div>
+          </div>
+          <div class="layer">
+            <span class="layer__n">02</span>
+            <div>
+              <h3>瓶底厚度折射</h3>
+              <p>厚平底会在台面上压出一小段被"拉厚"的畸变。底版没有这层，瓶身就显得浮在岩石上，落地感全失。</p>
+            </div>
+          </div>
+          <div class="layer">
+            <span class="layer__n">03</span>
+            <div>
+              <h3>液体透光分层</h3>
+              <p>琥珀不是一种颜色，是三层：迎光面的浅金、液心的暖橙、背光侧的暗褐。压平成一色，就成了果汁。</p>
+            </div>
+          </div>
+        </div>
+        <figure class="figure">
+          <img src="assets/aura-detail-glass.jpg" alt="AURA 瓶身玻璃材质特写：边缘高光与瓶底折射" width="800" height="1200">
+          <figcaption class="figcap"><b>FIG.01</b><span>终版玻璃特写。边缘高光细而连续，瓶底有一段被拉厚的折射，接触阴影压在岩石面上。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">03 / Process</div>
+          <h2 class="h-section">五版对照：被否掉的四版也有用</h2>
+        </div>
+        <p class="lede" style="max-width:26em">五版都在，一版没删。</p>
+      </div>
+
+      <figure class="figure">
+        <img src="assets/aura-iteration.png" alt="AURA 五版创作迭代对照：底版、第一版、第二版、第三版、终版，每版标注问题与结论" width="1160" height="1192">
+        <figcaption class="figcap"><b>FIG.02</b><span>底版 → 第一版（排版抢主体）→ 第二版（暖棕调、右缘亮带干扰）→ 第三版（换瓶型重生成，光影最强但瓶体变形）→ 终版（居中锁版定型）。右下为本轮结论：构图沿终版、色彩回琥珀本色、瓶体一致性优先于光影。</span></figcaption>
+      </figure>
+
+      <div style="height:var(--s-7)"></div>
+
+      <figure class="figure">
+        <img src="assets/aura-before-after.png" alt="AURA 修改前后对比：左侧灰冷调原始底版，右侧暖棕统一、落地扎实的终版" width="1600" height="1088">
+        <figcaption class="figcap"><b>FIG.03</b><span>修改前：灰冷调、液体偏粉白、瓶底发浮、无品牌层。修改后：暖棕统一、琥珀收敛、落地扎实、居中锁版。修图全程用调整层与蒙版，不直接破坏底图。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 / Extend</div>
+          <h2 class="h-section">一套视觉，七种媒介</h2>
+        </div>
+        <p class="lede" style="max-width:24em">同一张母版，改比例不改变形：竖屏故事、方图信息流、横版 banner、开屏，各留各的安全区。</p>
+      </div>
+
+      <div class="strip">
+        <figure class="figure">
+          <img src="assets/aura-banner.jpg" alt="AURA 横版 banner 延展" width="1400" height="787">
+          <figcaption class="figcap"><b>16:9</b><span>横版 banner</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/aura-square.jpg" alt="AURA 方图延展" width="1150" height="1150">
+          <figcaption class="figcap"><b>1:1</b><span>信息流方图</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/aura-open.jpg" alt="AURA 竖屏开屏延展" width="675" height="1200">
+          <figcaption class="figcap"><b>9:16</b><span>开屏 / 竖屏</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/aura-story.jpg" alt="AURA 竖屏故事延展" width="675" height="1200">
+          <figcaption class="figcap"><b>9:16</b><span>故事页</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">05 / Result</div>
+        <h2 class="h-section" style="margin-bottom:var(--s-5)">结果与边界</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step__no">A</span>
+            <span class="step__t">交了什么</span>
+            <span class="step__d">一张 KV 母版、一组前后对比与五版对照、七种媒介延展，以及一页可逐条复述的取舍记录。</span>
+          </div>
+          <div class="step">
+            <span class="step__no">B</span>
+            <span class="step__t">我负责什么</span>
+            <span class="step__d">命题与光向设定、每轮否掉的理由、玻璃三层的判断、Photoshop 非破坏精修、版式与延展规格。</span>
+          </div>
+          <div class="step">
+            <span class="step__no">C</span>
+            <span class="step__t">AI 负责什么</span>
+            <span class="step__d">底版生成与部分局部重绘。所有生成图都在页面上标注，不冒充拍摄或手绘。</span>
+          </div>
+          <div class="step">
+            <span class="step__no">D</span>
+            <span class="step__t">边界</span>
+            <span class="step__d">AURA 是自命题虚拟品牌，没有客户和授权；只用一个光源是刻意收窄。下一步把三层控制固化成提示词模板。</span>
+          </div>
+        </div>
+      </div>
+      <div class="media-pair">
+        <figure class="figure">
+          <img src="assets/aura-kv.jpg" alt="AURA 概念主视觉：金色岩壁、金属环与琥珀色香水瓶" width="1000" height="1250" loading="lazy">
+          <figcaption class="figcap"><b>FIG.04</b><span>概念主视觉。岩壁、金属环和斜射的暖光把瓶子放进一个更具戏剧性的场景。</span></figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="assets/aura-kv2.jpg" alt="AURA 终版 KV：深棕背景上带品牌字与产品信息的完整主视觉" width="1122" height="1402" loading="lazy">
+          <figcaption class="figcap"><b>FIG.05</b><span>终版 KV。品牌、产品名、香调信息按“品牌—产品—信息”的竖向顺序落位；另一张无字主视觉放在页首。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="案例翻页">
+      <a href="home.html">
+        <span class="k">Previous</span>
+        <span class="v">← 作品集首页</span>
+      </a>
+      <a href="case-seasons.html">
+        <span class="k">Next Case</span>
+        <span class="v">岁时集 · 山海团圆礼 →</span>
+      </a>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="legacy-foot">
+  <div class="legacy-foot__in">
+    <span>张航畅 · 作品集 · 2026</span>
+    <span><a href="home.html#work-aura">← 返回作品集</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
+  </div>
+</footer></body>
+</html>
