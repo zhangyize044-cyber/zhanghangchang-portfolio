@@ -244,6 +244,45 @@ html {
   list-style: none;
 }
 
+.rank-list {
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rank-item { border-bottom: 1px solid var(--c-inv-line); }
+
+.rank-item a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--s-3);
+  padding: var(--s-2) 0;
+  color: var(--c-inv-text);
+}
+
+.rank-item a:hover .rank-item__name { color: var(--c-gold); }
+
+.rank-item__no {
+  color: var(--c-gold);
+  font-family: var(--f-latin);
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+.rank-item__name {
+  font-size: var(--fs-14);
+  line-height: 1.45;
+  transition: color var(--dur) var(--ease);
+}
+
+.rank-item__cat {
+  color: var(--c-inv-muted);
+  font-size: var(--fs-11);
+  white-space: nowrap;
+}
+
 .chapter {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) auto;
