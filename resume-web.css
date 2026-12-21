@@ -125,8 +125,9 @@ body { background: var(--c-paper); }
 }
 
 .hero__art { position: relative; width: 100%; height: min(62vh, 620px); min-height: 480px; }
+.hero__main-wrap { position: absolute; top: 0; right: 0; width: 78%; height: 87%; }
 .hero__main {
-  display: block; position: absolute; top: 0; right: 0; width: 78%; height: 87%;
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
   margin: 0; overflow: hidden; background: var(--c-ink-2);
   border: 1px solid var(--c-inv-line);
 }
@@ -365,7 +366,7 @@ body { background: var(--c-paper); }
   .hero__facts { gap: 8px 18px; margin-top: var(--s-6); padding-top: var(--s-4); }
   .hero__facts b { font-size: var(--fs-16); }
   .hero__art { height: 360px; width: 100%; justify-self: stretch; margin-top: var(--s-2); }
-  .hero__main { width: 79%; height: 88%; }
+  .hero__main-wrap { width: 79%; height: 88%; }
   .hero__small { width: 46%; border-width: 6px; }
   .hero__caption { left: 11px; right: 11px; top: 11px; gap: 8px; font-size: var(--fs-12); }
   .rsec { padding: var(--s-8) 0; }
