@@ -139,37 +139,4 @@ html[data-skin="paper"][data-mode="dark"] {
   --c-scrim: linear-gradient(180deg, rgba(8,7,5,0) 0%, rgba(8,7,5,.25) 42%, rgba(8,7,5,.86) 100%);
 }
 
-/* ---------- 预览切换器：用户确认配色后删除 ---------- */
-.review-dock {
-  position: fixed; left: 50%; bottom: 18px; z-index: 400;
-  display: flex; align-items: center; gap: 0;
-  transform: translateX(-50%);
-  border: 1px solid var(--c-line);
-  background: var(--c-paper);
-  color: var(--c-text);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
-  font-size: 12px; line-height: 1;
-  white-space: nowrap;
-}
-.review-dock__label {
-  padding: 0 12px; color: var(--c-muted); font-family: var(--f-latin);
-  letter-spacing: .06em; font-size: 12px;
-}
-.review-dock button {
-  appearance: none; border: 0; border-left: 1px solid var(--c-line);
-  background: transparent; color: var(--c-text-2);
-  padding: 10px 12px; font: inherit; cursor: pointer;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-.review-dock button:hover { color: var(--c-text); background: var(--accent-soft); }
-.review-dock button[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
-.review-dock__divider { width: 1px; height: 30px; background: var(--c-line); }
-.review-dock button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -3px; }
-
-@media (max-width: 640px) {
-  .review-dock { bottom: 10px; max-width: calc(100vw - 16px); }
-  .review-dock__label { display: none; }
-  .review-dock button { padding: 9px 10px; font-size: 12px; }
-}
-
-@media print { .review-dock { display: none !important; } }
+@media print { .theme-toggle { display: none !important; } }

@@ -59,8 +59,15 @@ body { background: var(--c-paper); }
   font-size: var(--fs-11); letter-spacing: .08em;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
-.topnav .topnav__pdf:hover { background: var(--c-gold-deep); color: var(--c-paper); }
 .topnav .topnav__pdf:hover { background: var(--accent-fill); color: var(--accent-on-fill); }
+.theme-toggle {
+  appearance: none; border: 0; background: transparent; color: var(--c-text-2);
+  width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  font: inherit; font-size: var(--fs-16); line-height: 1; cursor: pointer;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.theme-toggle:hover { color: var(--fg); background: var(--accent-soft); }
+.theme-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* ---------- 首屏 ---------- */
 .hero {
