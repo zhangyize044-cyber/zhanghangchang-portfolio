@@ -33,3 +33,8 @@ https://zhangyize044-cyber.github.io/zhanghangchang-portfolio/
 网页简历（在线）
 https://zhangyize044-cyber.github.io/zhanghangchang-portfolio/resume.html
 作品集首页顶部新增「简历」入口；作品集内页的 HTML 压缩包已包含 resume.html / resume-web.css / resume-web.js。
+
+网页简历 v2（2026-12-21）
+- 默认：A 克莱因蓝 → https://zhangyize044-cyber.github.io/zhanghangchang-portfolio/resume.html?skin=klein
+- 对比：B 暖纸金 → https://zhangyize044-cyber.github.io/zhanghangchang-portfolio/resume.html?skin=paper
+- 页面底部可切换 A/B 配色与浅色/深色。重点案例：AURA、岁时集、NEXUS、凌霄塔、PULSE；每个案例包含背景、挑战、思路、可复制提示词/命令与最终成果。

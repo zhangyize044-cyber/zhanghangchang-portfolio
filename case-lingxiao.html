@@ -1,223 +1,251 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="klein" data-mode="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>正定天宁寺凌霄塔 · 参数化重建｜张航畅作品集</title>
-<meta name="description" content="正定天宁寺凌霄塔的参数化重建：Blender + Python + Three.js，25 个脚本、7,706 行代码、22 秒成片，已开源到 GitHub。">
+<title>正定天宁寺凌霄塔 — 案例｜张航畅作品集</title>
+<meta name="description" content="正定天宁寺凌霄塔参数化重建案例：25 个 Python 脚本、7,706 行、Blender 4.4、Three.js 剖视与 22 秒成片。">
 <meta name="dsh-design" content="web">
+<meta name="theme-color" content="#F3F4F1">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="collection.css">
-<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="theme-v2.css">
+<link rel="stylesheet" href="resume-web.css">
+<link rel="stylesheet" href="case-v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="theme-v2.js"></script>
 </head>
-<body class="collection case-page">
-<a class="skip-link" href="#about">跳到正文</a>
+<body class="case-v2">
 
-<header class="masthead">
-  <div class="masthead__in">
-    <a class="masthead__brand" href="home.html">张航畅<span class="masthead__latin">ZHANG HANGCHANG</span></a>
-    <span class="masthead__folio">作品集 · 2026</span>
-    <nav class="masthead__nav" aria-label="案例页导航">
-      <a href="home.html#work-lingxiao">← 返回作品集</a>
-      <a href="home.html#index">总目</a>
+<a class="skip-link" href="#brief">跳到正文</a>
+<div class="c-progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="home.html">张航畅 <small>case study / 2026</small></a>
+    <nav class="topnav" aria-label="案例导航">
+      <a href="home.html">作品集</a>
+      <a href="resume.html">简历</a>
+      <a class="topnav__pdf" href="export/张航畅_简历_2026.pdf" target="_blank" rel="noopener">PDF 简历 ↗</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main class="c-body">
 
-  <header class="case-hero">
-    <div class="wrap">
-      <p class="case-kicker">正定天宁寺凌霄塔 / Blender · Python · Three.js</p>
-      <h1>让一座家乡的塔，<br>从代码里长出来。</h1>
-      <p class="case-hero__lede">对河北正定天宁寺凌霄塔的一次参数化重建。从形制资料、Python 建模、蓝调黄昏渲染，到可以旋转和剖开的线上展厅；25 个建模脚本与网页展示已经开源到 GitHub，希望让更多人使用它、也借这座塔认识正定。</p>
-      <div class="case-hero__meta">
-        <span><b>地点</b>河北正定</span>
-        <span><b>工具</b>Blender 4.4 · Python · Three.js</span>
-        <span><b>状态</b>已开源 / 可在线体验</span>
+  <section class="c-hero">
+    <div class="wrap c-hero__grid">
+      <div class="c-hero__copy">
+        <p class="c-eyebrow">Case 04 / 正定天宁寺凌霄塔</p>
+        <p class="c-hero__index">04 / 05 · 3D / Parametric</p>
+        <h1 class="c-title">天宁寺凌霄塔<small>让一座家乡的塔，从代码里长出来。</small></h1>
+        <p class="c-sub">对河北正定天宁寺凌霄塔的一次参数化重建。从形制资料、Python 建模、蓝调黄昏渲染，到可以旋转和剖开的线上展厅；25 个建模脚本与网页展示已经开源到 GitHub。</p>
+        <dl class="c-meta">
+          <div><dt>Role</dt><dd>形制研究 / 参数化建模 / 渲染 / 网站 / 开源</dd></div>
+          <div><dt>Tool</dt><dd>Blender 4.4 · Python · Three.js</dd></div>
+          <div><dt>Spec</dt><dd>40.98m 通高 · 九级八角 · 砖木分期</dd></div>
+          <div><dt>Output</dt><dd>25 个脚本 / 7,706 行 / 22 秒成片</dd></div>
+        </dl>
       </div>
-      <figure class="case-hero-figure">
-        <img src="assets/collection/lingxiao-hero-dusk.webp" alt="蓝调黄昏中的正定天宁寺凌霄塔数字复原：九级八角塔身、塔刹与暮色中的塔院" width="1600" height="900">
+      <figure class="c-hero__fig c-figure">
+        <img src="assets/collection/lingxiao-hero-dusk.webp" alt="蓝调黄昏中的正定天宁寺凌霄塔数字复原：九级八角塔身与塔院" width="1600" height="1000" style="aspect-ratio:16/10;max-height:500px;object-position:center" fetchpriority="high">
+        <figcaption><b>FIG.01</b><span>蓝调黄昏主视觉。改用黄昏，不是月夜：斗拱、瓦垄和砖木分界要能被读出来。</span></figcaption>
       </figure>
     </div>
-  </header>
+  </section>
 
-  <nav class="case-toc" aria-label="案例目录">
-    <div class="wrap case-toc__in">
-      <a href="#about">01 / 先读懂塔</a>
-      <a href="#structure">02 / 剖开看结构</a>
-      <a href="#choices">03 / 几次推翻第一版</a>
-      <a href="#film">04 / 22 秒成片</a>
-      <a href="#open">05 / 开源与在线体验</a>
-      <a href="#reflect">06 / 回头看</a>
+  <section class="c-section" id="brief">
+    <div class="wrap">
+      <div class="c-intro-grid c-reveal">
+        <div>
+          <p class="c-eyebrow">01 / 项目背景</p>
+          <h2>不是照着照片描外形。先把塔的形制读明白。</h2>
+          <div class="c-body-copy">
+            <p>凌霄塔在正定古城里，通高 40.98 米，九级、八角、楼阁式。最让我在意的是它的砖木分期：一至三层是砖构，四层以上为木构；四层起有一根 17 米长的木质塔心柱，八根扒梁向外连接塔壁。</p>
+            <p>所以项目的起点不是“建一个好看的塔”，而是把资料收敛成一页：高度、层数、收分、砖木分界、塔院中轴。<strong>哪些能按数据来，哪些只是推测，先在一张图板上说清楚。</strong></p>
+          </div>
+          <ul class="c-chips">
+            <li>40.98m</li><li>九级八角</li><li>砖木分期</li><li>17m 塔心柱</li><li>8 根扒梁</li>
+          </ul>
+        </div>
+        <div class="c-panel c-panel--accent">
+          <p class="c-eyebrow">02 / 核心挑战</p>
+          <h3>核心挑战：先让形制可读，再让画面好看。</h3>
+          <p>第一版用月夜和透明外壳：氛围有了，斗拱和瓦垄全进了暗部；透明外壳像医学插图，建筑的体量又丢了。</p>
+          <p>真正要解决的是：<strong>把“依据”与“推定”分开；把结构做成可剖开、可旋转、能被别人接着用的系统。</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section c-section--surface" id="approach">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">03 / 解决思路</p>
+          <h2>几个不做常规选择的地方。</h2>
+        </div>
+        <p>每次推翻第一版，原因只有一个：它让结构更难读。黄昏、暗场剖视、克制的砖木色差，都是为了把“塔怎样立起来、里面是什么”讲清楚。</p>
+      </header>
+
+      <div class="c-pillars c-reveal">
+        <article class="c-pillar">
+          <p class="c-pillar__no">01 / LIGHT</p>
+          <h3>黄昏，不是月夜</h3>
+          <p>月夜把斗拱出跳、斜昂、瓦垄口和砖木分界线压进暗部。改成蓝调黄昏后，环境光由暖棕转冷蓝灰，结构才读得出来。</p>
+        </article>
+        <article class="c-pillar">
+          <p class="c-pillar__no">02 / X-RAY</p>
+          <h3>暗场剖视</h3>
+          <p>外壳隐藏时同步压暗环境，只留九盏分层结构光扫过塔心柱和扒梁。<strong>能剖开看</strong>，才是这套几何真正的价值。</p>
+        </article>
+        <article class="c-pillar">
+          <p class="c-pillar__no">03 / DATA</p>
+          <h3>先做形制图版</h3>
+          <p>建模前先把资料收敛成一页：立面示意、核心数据、结构分期、数据依据、复原声明各归其位，逼自己标出不确定的地方。</p>
+        </article>
+      </div>
+
+      <div class="c-fig-pair c-reveal" style="margin-top:36px">
+        <figure class="c-figure">
+          <img src="assets/collection/lingxiao-plate.webp" alt="凌霄塔形制图版：立面收分、40.98m 通高、砖木分界与数据依据" width="1600" height="1000" loading="lazy">
+          <figcaption><b>FIG.02</b><span>形制图版。左边是立面收分，右边是核心数据、结构分期和复原声明。</span></figcaption>
+        </figure>
+        <figure class="c-figure">
+          <img src="assets/collection/lingxiao-xray.webp" alt="凌霄塔结构剖视：塔心柱与八根扒梁" width="1600" height="1000" loading="lazy">
+          <figcaption><b>FIG.03</b><span>结构剖视。外壳逐层淡出，露出塔心柱与八根放射状扒梁。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section" id="workflow">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">04 / AI 工作流</p>
+          <h2>关键过程：不是手工建模，是一套可以重跑的生成系统。</h2>
+        </div>
+        <p>模型的数据来源是公开测绘与文献。塔体、斗拱、瓦作、石作、木作写成参数化脚本；改一个常量，层数、层高和收分可以一起重新生成。六条场景线都是独立增量，任何一层可整层删除回退。</p>
+      </header>
+
+      <div class="c-tools c-reveal">
+        <span>Toolchain</span>
+        <em><b>Python / bpy / bmesh</b> → Blender 4.4 参数化建模 → 场景线（黄昏 / 雪景 / 分期 / 剖视 / 动画）→ EEVEE Next 无头渲染 → Three.js 在线转塔 → 22 秒成片</em>
+        <em>无外部贴图：塔体 512² × 4 + 256² × 1；全部程序化生成</em>
+      </div>
+
+      <div class="c-flow c-reveal">
+        <article class="c-flow__step">
+          <p class="c-flow__no">01 / RESEARCH</p>
+          <h3>读形制</h3>
+          <p>公开测绘与文献 → 一页图版：高度、收分、砖木分期、塔院中轴、依据/推定。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">02 / PARAMETRIC</p>
+          <h3>写参数</h3>
+          <p>塔体、斗拱、瓦作、石作、木作写成构件库；25 个脚本 / 7,706 行 / 128,286 三角面。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">03 / SCENES</p>
+          <h3>控场景线</h3>
+          <p>夜景 / 雪景 / 黄昏 / 分期 / 动画 / 开场都是独立增量；每层可整层退回。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">04 / DELIVER</p>
+          <h3>开源与展示</h3>
+          <p>Three.js 可旋转、缩放、五机位、结构剖视；MIT 代码 / CC BY-NC 4.0 文档与图片。</p>
+        </article>
+      </div>
+
+      <details class="c-prompt" open>
+        <summary>执行命令 · 仓库 README <small>可直接重跑的 Blender 命令，含脚本顺序</small></summary>
+        <div class="c-prompt__body">
+          <div class="c-prompt__label">
+            <span><b>COMMANDS / LINGXIAO</b>　来自开源仓库 README 的实际执行顺序。</span>
+            <button class="c-copy" type="button" data-copy-target="prompt-lingxiao">复制</button>
+          </div>
+          <pre class="c-code" id="prompt-lingxiao"><code># 正定天宁寺凌霄塔 · Blender 参数化建模与场景线
+# 来源：GitHub 仓库 README
+
+blender -b --factory-startup --python blender/build_tower.py
+blender -b blender/lingxiao_tower.blend --python blender/build_site.py
+blender -b blender/lingxiao_tower.blend     --python blender/build_scene.py
+blender -b blender/lingxiao_tower_scene.blend --python blender/add_dusk.py
+blender -b blender/lingxiao_tower_scene_dusk.blend --python blender/add_period.py
+blender -b blender/lingxiao_tower_scene_dusk_period.blend --python blender/build_animation.py
+
+# 这是一个案例的 Python / Blender 流程，不是 AI 生图提示词。
+# 先有公开文献和形制图版，再决定参数；哪一层是依据、哪一层是推定，写在文档里。</code></pre>
+        </div>
+      </details>
+
+      <div class="c-two-col" style="margin-top:36px">
+        <div>
+          <p class="c-eyebrow">05 / Film</p>
+          <h2 style="margin:0 0 16px;color:var(--fg);font-size:clamp(28px,3vw,40px);line-height:1.15">不是运镜炫技，是按节拍把结构亮出来。</h2>
+          <p class="c-body-copy">1600×900、24fps、22 秒。九级点灯每 0.4 秒一级，八根扒梁每 0.35 秒一根；两个硬重音落在 3.5 秒和 11.5 秒。配乐是程序化合成的：钟磬、鼓、木构点击和弦垫。<strong>每一次灯亮和构件出现，都对应一个音。</strong></p>
+        </div>
+        <figure class="c-figure c-fig-wide">
+          <img src="assets/collection/lingxiao-web-ui.webp" alt="凌霄塔 Three.js 在线体验：可旋转、剖视与构件标注" width="1600" height="1000" loading="lazy">
+          <figcaption><b>FIG.04</b><span>在线转塔可旋转、缩放、切换五个机位，打开结构剖视和构件标注。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section c-section--surface" id="result">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">06 / 成果与边界</p>
+          <h2>做一座塔，也是在做一套“可以交给别人用”的方法。</h2>
+        </div>
+        <p>这不是一个只存在本机的展示文件。建模脚本、Three.js 页面与说明文档整理成了公开仓库，改一个常量，层数、层高和收分可以一起重新生成。</p>
+      </header>
+
+      <div class="c-metrics c-reveal">
+        <div class="c-metric"><b>25 / 7,706</b><span>Python 脚本 / 行数</span></div>
+        <div class="c-metric"><b>40.98m</b><span>通高 · 九级八角</span></div>
+        <div class="c-metric"><b>22.000s</b><span>528 帧 · 1600×900</span></div>
+        <div class="c-metric"><b>90 BPM</b><span>音乐网格与结构对位</span></div>
+      </div>
+
+      <div class="c-two-col" style="margin-top:36px">
+        <div>
+          <p class="c-eyebrow">What I delivered</p>
+          <ul class="c-list">
+            <li><strong>参数化生成系统：</strong>25 个脚本、7,706 行；塔体 128,286 三角面，场地约 77,000 面。</li>
+            <li><strong>三条设计判断：</strong>月夜改黄昏、亮场改暗场剖视、砖木分期只做克制色差。</li>
+            <li><strong>展示与开源：</strong>Three.js 在线转塔、22 秒成片、README 与设计说明；代码 MIT，文档与图片 CC BY-NC 4.0。</li>
+            <li><strong>可复用性：</strong>六条场景线独立存放；原始 .blend 与 GLB 不在仓库里，仓库主打的是“生成系统”。</li>
+          </ul>
+        </div>
+        <div class="c-boundary">
+          <h3>Boundary / 边界</h3>
+          <p>这是示意性重建，不是测绘模型，不能作为修缮依据；斗拱、瓦作、彩画是简化表达；牌坊、石桥和前殿遗址属于基于同期制度的复原假设。关于塔体参数与事件，公开发布的数据与推测各自写在图版里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="c-pager" aria-label="案例翻页">
+    <div class="wrap c-pager" style="padding:0;border:0">
+      <a href="case-nexus.html"><span>Previous Case</span><strong>← NEXUS</strong></a>
+      <a href="case-pulse.html"><span>Next Case</span><strong>PULSE →</strong></a>
     </div>
   </nav>
 
-  <section class="case-section" id="about">
-    <div class="wrap">
-      <div class="case-grid case-grid--wide">
-        <div>
-          <p class="case-kicker">01 / 先读懂塔</p>
-          <h2>不是照着照片描外形。<br>先把塔的形制读明白。</h2>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>凌霄塔在正定古城里，通高 40.98 米，九级、八角、楼阁式。公开资料里最让我在意的是它的砖木分期：一至三层是砖构，四层以上为木构；四层起有一根 17 米长的木质塔心柱，八根扒梁向外连接塔壁。</p>
-            <p>所以这个项目的起点不是“建一个好看的塔”，而是把资料收敛成一页：高度、层数、收分、砖木分界、塔院中轴。哪些能按数据来，哪些只是推测，先在一张图板上说清楚。</p>
-          </div>
-        </div>
-        <figure class="case-figure">
-          <a href="assets/collection/lingxiao-plate.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-plate.webp" alt="凌霄塔形制图版：立面收分示意、40.98 米通高、17 米塔心柱、砖木分界与资料依据" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>形制图版</b>建模前先做的图：左边是立面收分，右边是核心数据、结构分期和复原声明。很多判断在这一步就已经定下。</figcaption>
-        </figure>
-      </div>
+  <footer class="c-foot">
+    <div class="wrap c-foot__in">
+      <span>张航畅 · 作品集 · 2026</span>
+      <span><a href="home.html">作品集首页</a>　/　<a href="resume.html">网页简历</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
     </div>
-  </section>
-
-  <section class="case-section case-section--paper" id="structure">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">02 / 剖开看结构</p><h2>把外壳一层层拿走，<br>剩下的是这座塔的骨架。</h2></div>
-        <p>既然选择了塔心柱和扒梁，就不能只让人看外观。我把它做成了可以剖开的交互，而不是只渲一张剖面图。</p>
-      </div>
-      <div class="case-grid case-grid--narrow">
-        <figure class="case-figure case-figure--dark">
-          <a href="assets/collection/lingxiao-xray.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-xray.webp" alt="凌霄塔结构剖视：外壳淡出后露出木质塔心柱与八根放射状扒梁" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>结构剖视</b>暗场里只留下塔心柱和扒梁，九盏分层结构光从下往上扫。透明外壳配亮背景的时候，整座塔会变成一副发白的骨架。</figcaption>
-        </figure>
-        <div>
-          <p class="case-pull">“能剖开看，才是这套几何真正的价值。”</p>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>第一版我把外壳做成半透明，结果像一张医学插图，建筑的体量完全不见了。后来改成暗场：外壳隐藏时，环境一起压暗，只让结构光扫过塔心柱与扒梁。</p>
-            <p>在线页面里，你可以自己旋转、缩放，切换五个机位，也可以选择剖视、看构件标注。知识不是靠一段说明文字塞进去的，而是让观众主动打开它。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section" id="choices">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">03 / 几次推翻第一版</p><h2>让结构被看见，<br>比把气氛做满更重要。</h2></div>
-        <p>很多看起来“更酷”的选项，最后都被我否掉了。原因只有一个：它们让斗拱、瓦垄和砖木分界更难读。</p>
-      </div>
-      <div class="case-grid case-grid--three">
-        <figure class="case-figure case-figure--dark">
-          <a href="assets/collection/lingxiao-hero-dusk.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-hero-dusk.webp" alt="凌霄塔蓝调黄昏主视觉：暖赭色天际线下，塔身结构与檐口层次清晰" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>黄昏，不是月夜</b>第一版通体幽蓝，氛围有了，斗拱和瓦垄全进了暗部。改成蓝调黄昏，结构才读得出来。</figcaption>
-        </figure>
-        <figure class="case-figure">
-          <a href="assets/collection/lingxiao-period.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-period.webp" alt="凌霄塔砖木分期：下三层宋砖构偏暖灰，四层以上金木构偏冷褐，塔心柱与扒梁单独提亮" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>砖木分期</b>宋砖与金木的差异是材料的，不是上色。配色只落在冷暖轴上，强度调到刚好能读出分界。</figcaption>
-        </figure>
-        <figure class="case-figure">
-          <a href="assets/collection/lingxiao-snow.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-snow.webp" alt="凌霄塔雪景：塔身覆雪，地面雪色没有过曝，塔刹与檐口仍能分辨" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>雪景是一条独立场景线</b>雪色压到 0.72，补高位形制光。所有氛围改动都在独立集合里，可以整层退回。</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section case-section--ink" id="film">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">04 / 22 秒成片</p><h2>不是运镜炫技，<br>是按节拍把结构亮出来。</h2></div>
-        <p>1600×900、24fps、22 秒。九级点灯每 0.4 秒一级，八根扒梁每 0.35 秒一根；两个硬重音落在 3.5 秒和 11.5 秒。</p>
-      </div>
-      <div class="case-grid case-grid--wide">
-        <video class="case-video" controls playsinline preload="metadata" poster="assets/collection/lingxiao-video-poster.jpg" aria-label="凌霄塔 22 秒成片：蓝调黄昏中的参数化古塔、结构剖视与点灯节奏">
-          <source src="assets/collection/lingxiao-22s-1600x900.mp4" type="video/mp4">
-        </video>
-        <div>
-          <dl class="case-facts" style="grid-template-columns:1fr 1fr;margin-top:0">
-            <div><dt>22.000 秒</dt><dd>成片时长 / 528 帧</dd></div>
-            <div><dt>1600×900</dt><dd>24fps / H.264 + AAC</dd></div>
-            <div><dt>90 BPM</dt><dd>音乐网格与镜头对位</dd></div>
-            <div><dt>程序化配乐</dt><dd>48kHz / 立体声 / 无外部音源</dd></div>
-          </dl>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>配乐是程序化合成的：钟磬、鼓、木构点击和弦垫。视频里每一次灯亮和构件出现，都对应一个音；不是渲染完之后随手套一段音乐。</p>
-            <p>渲染走 Blender 4.4 的 EEVEE Next + AgX，无头批量出帧。整支片子的镜头很少，重点是把“塔怎样立起来、里面是什么”讲清楚。</p>
-          </div>
-          <div class="case-link-row">
-            <a href="assets/collection/lingxiao-22s-1600x900.mp4" target="_blank" rel="noopener">打开成片原文件<span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section" id="open">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">05 / 开源与在线体验</p><h2>把方法留下来，<br>让下一个人可以直接接着用。</h2></div>
-        <p>这不是一个只存在本机的展示文件。我把建模脚本、Three.js 页面与说明文档整理成了公开仓库，希望它能成为别人做古建筑数字化时的起点。</p>
-      </div>
-      <div class="case-grid case-grid--wide">
-        <div>
-          <dl class="case-facts" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">
-            <div><dt>25 个</dt><dd>Python 建模脚本</dd></div>
-            <div><dt>7,706 行</dt><dd>Blender / Python 代码</dd></div>
-            <div><dt>128,286</dt><dd>塔体三角面</dd></div>
-          </dl>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>仓库里包括塔体、斗拱、瓦作、石作、木作的参数化脚本，蓝调黄昏、雪景、砖木分期、结构剖视与动画场景线，以及完整的设计说明和关键判断。代码用 MIT 许可，文档与图片用 CC BY-NC 4.0。</p>
-            <p>原始 .blend 工程与导出的 GLB 体积较大，没有放进仓库；仓库主打的是“生成系统”：改一个常量，层数、层高和收分可以一起重新生成。这比只交付一个不可复用的模型更有意义。</p>
-          </div>
-          <div class="case-link-row" style="margin-top:var(--s-5)">
-            <a class="case-download" href="https://github.com/zhangyize044-cyber/Central-mast-Pagoda-Temples" target="_blank" rel="noopener">GitHub 开源仓库 <span>↗</span></a>
-            <a class="case-download" href="https://zhangyize044-cyber.github.io/Central-mast-Pagoda-Temples/" target="_blank" rel="noopener">在线转塔 <span>↗</span></a>
-          </div>
-        </div>
-        <figure class="case-figure">
-          <a href="assets/collection/lingxiao-web-ui.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-web-ui.webp" alt="凌霄塔 Three.js 展示界面：左侧是构件与分层灯光控制，右侧是实时渲染的塔体" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>在线转塔</b>可旋转、缩放、切换五个机位，打开结构剖视和构件标注；桌面与移动端都做过溢出和交互检查。</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section case-section--paper" id="reflect">
-    <div class="wrap">
-      <div class="case-grid case-grid--wide">
-        <div>
-          <p class="case-kicker">06 / 回头看</p>
-          <h2>做一座塔，也是在做一套<br>“可以交给别人用”的方法。</h2>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>开始的时候，我以为难点是模型精度。后来发现真正的难点是：先读懂形制，再把知识写成参数，最后把“哪部分是依据、哪部分是推定”讲清楚。</p>
-            <p>这座塔是我的家乡正定的一部分。把它开源出来，是希望它不只停在我的作品集里：做古建数字化、三维展示或文化传播的人，都可以拿走这套脚本继续改，也欢迎来正定看看真的凌霄塔。</p>
-            <p><strong>边界</strong>：这是示意性重建，不是测绘模型，不能作为修缮依据；斗拱、瓦作、彩画是简化表达，牌坊、石桥和前殿遗址属于基于同期制度的复原假设。</p>
-          </div>
-          <div class="case-link-row">
-            <a href="home.html#work-lingxiao">回到作品集中的凌霄塔<span aria-hidden="true">←</span></a>
-            <a href="home.html#index">看完整总目<span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <figure class="case-figure">
-          <a href="assets/collection/lingxiao-courtyard.webp" target="_blank" rel="noopener"><img src="assets/collection/lingxiao-courtyard.webp" alt="凌霄塔塔院复原：中轴上的院门、厢房与院墙，塔立在院落中央" width="1600" height="900" loading="lazy"></a>
-          <figcaption><b>塔院</b>不只是塔。中轴、院墙、石桥与厢房的比例，也决定观众第一眼看到的“这座塔住在哪里”。</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <div class="case-end">
-    <div class="wrap case-end__in">
-      <span class="case-end__label">正定天宁寺凌霄塔 · 参数化重建 / 完</span>
-      <a href="home.html#work-lingxiao">返回作品集 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+  </footer>
 
 </main>
 
-<footer class="colophon">
-  <div class="wrap">
-    <div class="colophon__in">
-      <span><b>张航畅 · 作品集 · 2026</b><br>正定天宁寺凌霄塔 · 参数化重建</span>
-      <span class="colophon__contact"><a href="mailto:3976909320@qq.com">3976909320@qq.com</a><br><a href="tel:13582130939">135 8213 0939</a></span>
-    </div>
-  </div>
-</footer>
-
+<div class="c-toast" role="status" aria-live="polite"></div>
+<script src="case-v2.js" defer></script>
 </body>
 </html>

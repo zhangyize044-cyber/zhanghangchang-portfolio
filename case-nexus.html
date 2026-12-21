@@ -1,290 +1,273 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="klein" data-mode="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS · 不存在之物博物馆｜张航畅作品集</title>
-<meta name="description" content="NEXUS 不存在之物博物馆：四件虚构藏品、品牌 IP、18 款衍生产品与按真实制图规格完成的展馆空间设计。">
+<title>NEXUS · 不存在之物博物馆 — 案例｜张航畅作品集</title>
+<meta name="description" content="NEXUS 不存在之物博物馆案例：四件虚构藏品、品牌系统、展馆图纸、18 款衍生品与 Three.js 数字展厅，以及一套可检查的工作流。">
 <meta name="dsh-design" content="web">
+<meta name="theme-color" content="#F3F4F1">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="collection.css">
-<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="theme-v2.css">
+<link rel="stylesheet" href="resume-web.css">
+<link rel="stylesheet" href="case-v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="theme-v2.js"></script>
 </head>
-<body class="collection case-page">
-<a class="skip-link" href="#concept">跳到正文</a>
+<body class="case-v2">
 
-<header class="masthead">
-  <div class="masthead__in">
-    <a class="masthead__brand" href="home.html">张航畅<span class="masthead__latin">ZHANG HANGCHANG</span></a>
-    <span class="masthead__folio">作品集 · 2026</span>
-    <nav class="masthead__nav" aria-label="案例页导航">
-      <a href="home.html#work-nexus">← 返回作品集</a>
-      <a href="home.html#index">总目</a>
+<a class="skip-link" href="#brief">跳到正文</a>
+<div class="c-progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="home.html">张航畅 <small>case study / 2026</small></a>
+    <nav class="topnav" aria-label="案例导航">
+      <a href="home.html">作品集</a>
+      <a href="resume.html">简历</a>
+      <a class="topnav__pdf" href="export/张航畅_简历_2026.pdf" target="_blank" rel="noopener">PDF 简历 ↗</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main class="c-body">
 
-  <header class="case-hero">
-    <div class="wrap">
-      <p class="case-kicker">NEXUS / The Unhappened Archive · 2026</p>
-      <h1>不存在之物<br>博物馆</h1>
-      <p class="case-hero__lede">一座只收藏“从未发生之物”的概念博物馆。它不把缺席当成伤感修辞，而是给缺席编号、分类、制定保存条件，再为它建一座馆。</p>
-      <div class="case-hero__meta">
-        <span><b>项目</b>品牌 IP / 数字展陈 / 空间设计</span>
-        <span><b>内容</b>4 件藏品 · 18 款衍生品 · 1 套展馆图纸</span>
-        <span><b>时间</b>2026.11</span>
+  <section class="c-hero">
+    <div class="wrap c-hero__grid">
+      <div class="c-hero__copy">
+        <p class="c-eyebrow">Case 03 / NEXUS</p>
+        <p class="c-hero__index">03 / 05 · Brand IP / Space</p>
+        <h1 class="c-title c-title--compact">NEXUS<br>不存在之物博物馆<small>一座只收藏“从未发生之物”的概念博物馆</small></h1>
+        <p class="c-sub">给缺席编号、分类、制定保存条件，再为它建一座馆。四件藏品、18 款衍生产品、一套展馆图纸与可走入的 Three.js 数字展厅，共用同一套机构语法。</p>
+        <dl class="c-meta">
+          <div><dt>Role</dt><dd>品牌策略 / 视觉系统 / 空间图纸 / 数字展厅</dd></div>
+          <div><dt>Tool</dt><dd>图像生成 · 展馆制图 · Three.js</dd></div>
+          <div><dt>Content</dt><dd>4 件藏品 · 18 款衍生品 · 1 套图纸</dd></div>
+          <div><dt>Scale</dt><dd>40 × 34m / 1,360㎡ 概念体量</dd></div>
+        </dl>
       </div>
-      <figure class="case-hero-figure">
-        <img src="assets/collection/nexus-threshold.jpg" alt="NEXUS 数字展厅入口：深色空间中，一道门洞通向展厅内部，门框下有一束冷光" width="1440" height="900">
+      <figure class="c-hero__fig c-figure">
+        <img src="assets/nexus-hall.png" alt="NEXUS 不存在之物博物馆 V2.2 展厅：暗色空间中沿导览路线排列的展柜" width="1200" height="760" style="aspect-ratio:1200/760;max-height:520px;object-fit:cover;object-position:center" fetchpriority="high">
+        <figcaption><b>FIG.01</b><span>数字展厅 V2.2。门洞、转角、展柜距离、光线落点，都按展馆进深重做了一遍。</span></figcaption>
       </figure>
     </div>
-  </header>
+  </section>
 
-  <nav class="case-toc" aria-label="案例目录">
-    <div class="wrap case-toc__in">
-      <a href="#concept">01 / 一个念头</a>
-      <a href="#rule">02 / 先定规则</a>
-      <a href="#artifacts">03 / 四件藏品</a>
-      <a href="#space">04 / 展馆图纸</a>
-      <a href="#merch">05 / 衍生品牌</a>
-      <a href="#digital">06 / 数字展厅</a>
-      <a href="#reflect">07 / 回头看</a>
-    </div>
-  </nav>
-
-  <section class="case-section" id="concept">
+  <section class="c-section" id="brief">
     <div class="wrap">
-      <div class="case-grid case-grid--wide">
+      <div class="c-intro-grid c-reveal">
         <div>
-          <p class="case-kicker">01 / 一个念头</p>
-          <h2>没有发生的事情，<br>是否也值得被保存？</h2>
-          <div class="case-prose" style="margin-top:var(--s-5)">
+          <p class="c-eyebrow">01 / 项目背景</p>
+          <h2>没有发生的事情，是否也值得被保存？</h2>
+          <div class="c-body-copy">
             <p>NEXUS 的第一件藏品是一场始终没有落下的雪。顺着这个念头，我又放进一封没有寄出的信、一段消失的声音、一个从未被住过的童年房间。</p>
             <p>它们都不是“没做完”，而是<strong>根本没有发生</strong>。我想做的不是一组伤感的画面，而是一座有编号、有入藏标准、有保存条件的机构——它认真地对待这些缺席。</p>
           </div>
+          <ul class="c-chips" aria-label="项目关键词">
+            <li>虚构机构</li><li>四件藏品</li><li>品牌 IP</li><li>展馆图纸</li><li>数字展厅</li>
+          </ul>
         </div>
-        <figure class="case-figure case-figure--dark">
-          <a href="assets/collection/nexus-atrium.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-atrium.jpg" alt="NEXUS 数字展厅中庭：深色空间里的门洞、展墙与冷色灯光" width="1440" height="900" loading="lazy"></a>
-          <figcaption><b>空间原型</b>从入口到中庭的第一版空间气氛。它的任务是让人安静下来，相信这里真的在保管什么。</figcaption>
+        <div class="c-panel c-panel--accent">
+          <p class="c-eyebrow">02 / 核心挑战</p>
+          <h3>核心挑战：如果只有悲伤的文案和四张漂亮图，它只是一个情绪板。</h3>
+          <p>难点不是想出四件藏品，而是把一句概念同时落实到四个地方：画面要有机构的克制，空间要能对得上尺寸，商品要符合各自的保存条件，网站又要让人愿意点进去。</p>
+          <p>所以先定规则，再决定画面怎么长：<strong>“保存的条件，就是不让它发生。”</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section c-section--surface" id="approach">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">03 / 解决思路</p>
+          <h2>给“不存在”一套机构的语法。</h2>
+        </div>
+        <p>编号、名称、入藏日期、材料与保存条件，都按同一套档案格式写；四件东西同时决定平面动线、网站导航和相机路径。</p>
+      </header>
+
+      <div class="c-pillars c-reveal">
+        <article class="c-pillar">
+          <p class="c-pillar__no">01 / RULE</p>
+          <h3>先定规则</h3>
+          <p>四条“DO NOT”不是危险警告，而是藏品养护条件：雪不能落下，信不能拆开，声音不能发声，房间不能住人。越过那一步，它就从“未发生”变成了普通的东西。</p>
+        </article>
+        <article class="c-pillar">
+          <p class="c-pillar__no">02 / TONE</p>
+          <h3>70% 真实机构感</h3>
+          <p>70% 的真实机构感，30% 的超现实。只有外壳足够可信，里面的东西才会让人停一下。画面、导览、字体和编号都服从这套语气。</p>
+        </article>
+        <article class="c-pillar">
+          <p class="c-pillar__no">03 / CONSISTENCY</p>
+          <h3>一套编号，四个载体</h3>
+          <p>展签 / 平面 / 包装 / 网页用同一套编号与版式。18 款 SKU 只是载体不同，不是 18 套风格。</p>
+        </article>
+      </div>
+
+      <div class="c-fig-pair c-reveal" style="margin-top:36px">
+        <figure class="c-figure">
+          <img src="assets/collection/nexus-gallery-sky.jpg" alt="NEXUS 未降临的天气展区：雪悬在柜中" width="1200" height="760" loading="lazy">
+          <figcaption><b>FIG.02</b><span>Sky · 001“未降临的天气”。雪悬在柜中，始终没有落下。</span></figcaption>
+        </figure>
+        <figure class="c-figure">
+          <img src="assets/collection/nexus-nxs001.jpg" alt="NEXUS 藏品 NXS-001 档案页：编号、名称、材料与保存条件" width="1200" height="760" loading="lazy">
+          <figcaption><b>FIG.03</b><span>每件藏品用同一套档案格式：编号、类型、保存对象、保存条件与禁令。</span></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="case-section case-section--paper" id="rule">
+  <section class="c-section" id="workflow">
     <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">02 / 先定规则</p><h2>让“不存在”有一套机构的语法。</h2></div>
-        <p>如果只有悲伤的文案和四张漂亮图，它只是一个情绪板。我先把收藏的逻辑写清楚，再决定画面怎么长。</p>
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">04 / AI 工作流</p>
+          <h2>关键过程：先把规则写成可检查的档案，再让每个载体照着做。</h2>
+        </div>
+        <p>NEXUS 的主干不是一句提示词，而是可复用的约束。图像生成负责画面风格，规则决定什么东西能进馆、能怎么被保存。</p>
+      </header>
+
+      <div class="c-tools c-reveal">
+        <span>Toolchain</span>
+        <em>策展文本与藏品档案 → 图像生成 / 局部重绘 → 品牌版式 → 展馆制图 → 包装 / 衍生 → <b>Three.js</b> 数字展厅</em>
+        <em>AI：场景图与概念渲染　·　我：规则、档案、尺寸、材料、导览与页面结构</em>
       </div>
-      <div class="case-grid case-grid--narrow">
-        <figure class="case-figure">
-          <a href="assets/collection/nexus-gallery-sky.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-gallery-sky.jpg" alt="NEXUS 数字展厅 Sky 展区：玻璃展柜里是一团没有落下的雪" width="1440" height="900" loading="lazy"></a>
-          <figcaption><b>Sky · 001</b>“未降临的天气”在展厅中的样子：雪悬在柜中，始终没有落下。</figcaption>
+
+      <div class="c-flow c-reveal">
+        <article class="c-flow__step">
+          <p class="c-flow__no">01 / DEFINE</p>
+          <h3>定原则</h3>
+          <p>每件藏品先有保存对象与“不能做”的条件；只有一条制度，没有任意发挥。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">02 / CATALOGUE</p>
+          <h3>编档案</h3>
+          <p>编号、名称、类型、材料、保存条件按同一格式写；四件藏品决定四种空间与视觉语法。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">03 / APPLY</p>
+          <h3>做成四种载体</h3>
+          <p>展签与平面 → 展馆平面、分区、动线 → 18 款衍生物 → 品牌站与数字展厅。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">04 / CHECK</p>
+          <h3>回看尺寸</h3>
+          <p>图纸上的面积、展柜距离、入口门洞都能核；网页里按同样的进深走一遍。</p>
+        </article>
+      </div>
+
+      <details class="c-prompt" open>
+        <summary>提示词 · 复盘用模板 <small>据项目记录整理，不是原始生成记录</small></summary>
+        <div class="c-prompt__body">
+          <div class="c-prompt__label">
+            <span><b>PROMPT / NEXUS</b>　用于统一展陈画面的机构语气与材质约束；规则的来源是藏品档案。</span>
+            <button class="c-copy" type="button" data-copy-target="prompt-nexus">复制</button>
+          </div>
+          <pre class="c-code" id="prompt-nexus"><code>【NEXUS · 复盘用提示词模板｜非原始生成记录】
+
+场景：概念博物馆的展厅内部，克制、安静、让注意力落在藏品上。
+机构语气：编号、展签、金属与纸档案；70% 真实机构感，30% 超现实。
+光源：光只落在展柜和藏品上；环境保持暗，游客从暗处靠近去看。
+材质：玻璃、磨砂金属、纸、蜡、雪？只保留每件藏品“保存条件”需要的那一种。
+构图：留白；每一张图只出现一个焦点，展柜距离与人物视线关系可读。
+禁止：游乐场式布光、噱头道具、明亮商业陈列、无编号的陈列、多余装饰。
+验收：不看文字说明，能否感到“这里在收藏什么”？展签与编号能否对上平面图？
+
+※ 本页没有找到原始 prompt，以上是按项目记录整理的复盘模板。</code></pre>
+        </div>
+      </details>
+
+      <div class="c-head c-reveal" style="margin-top:44px;margin-bottom:22px">
+        <div>
+          <p class="c-eyebrow">05 / Evidence</p>
+          <h2>把“一座馆”画成可读的尺寸。</h2>
+        </div>
+        <p>我按真实展馆的制图规格做了总体平面、功能分区、参观动线和面积表：它有尺度、有房间，也有观众怎么走。</p>
+      </div>
+
+      <div class="c-fig-pair c-reveal">
+        <figure class="c-figure">
+          <img src="assets/collection/nexus-floor-plan.jpg" alt="NEXUS 展馆总体平面图：40×34m 体量、四个展区与中庭" width="1400" height="990" loading="lazy">
+          <figcaption><b>FIG.04</b><span>总体平面 V2.0，A1 横版。40×34m 概念体量 / 1,360㎡ 建筑外包络 / 1,170㎡ 功能面积 / 80㎡ 缺席中庭。</span></figcaption>
         </figure>
+        <div class="c-panel">
+          <h3>一条 C 形单向回环</h3>
+          <p>入口序厅 → 未降临的天气 → 未寄出的信 → 消失的声音 → 未曾拥有的童年 → 档案阅读室 → 出口厅。</p>
+          <p>四个展区分别给了 130、120、140、150㎡。中间 10×8m 的“缺席中庭”不设第五件藏品，也不允许穿越——留白本身就是内容。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section c-section--surface" id="result">
+    <div class="wrap">
+      <header class="c-head c-reveal">
         <div>
-          <p class="case-pull">“保存的条件，就是不让它发生。”</p>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>我没有把四条“DO NOT”写成危险警告。它们更像藏品养护条件：雪不能落下，信不能拆开，声音不能发声，房间不能住人。只要越过那一步，它就从“未发生”变成了普通的天气、普通的信、普通的声音或一个已经住过人的房间。</p>
-            <p>70% 的真实机构感，30% 的超现实。只有外壳足够可信，里面的东西才会让人停一下。</p>
-          </div>
+          <p class="c-eyebrow">06 / 成果与边界</p>
+          <h2>从藏品到商品，从图纸到网页。</h2>
         </div>
-      </div>
-    </div>
-  </section>
+        <p>不是一张海报：每件藏品的保存条件决定包装结构——001 的雪需要悬浮，002 的信需要封缄，003 的声音需要留住空腔，004 的童年需要被围合。</p>
+      </header>
 
-  <section class="case-section" id="artifacts">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">03 / 四件藏品</p><h2>由外向内，四种不同的缺席。</h2></div>
-        <p>编号、名称、入藏日期、材料与保存条件，都按同一套档案格式写。四件东西同时决定平面动线、网站导航和相机路径。</p>
+      <div class="c-metrics c-reveal">
+        <div class="c-metric"><b>4 件</b><span>虚构藏品</span></div>
+        <div class="c-metric"><b>18 款</b><span>衍生产品</span></div>
+        <div class="c-metric"><b>1,360㎡</b><span>展馆空间包络</span></div>
+        <div class="c-metric"><b>40×34m</b><span>概念体量 · 1 套图纸</span></div>
       </div>
 
-      <div class="tabgroup" data-tabs>
-        <div class="tabbar" role="tablist" aria-label="四件藏品">
-          <button class="tab" type="button" role="tab" id="artifact-tab-1" aria-controls="artifact-panel-1" aria-selected="true">01 未降临的天气</button>
-          <button class="tab" type="button" role="tab" id="artifact-tab-2" aria-controls="artifact-panel-2" aria-selected="false">02 未寄出的信</button>
-          <button class="tab" type="button" role="tab" id="artifact-tab-3" aria-controls="artifact-panel-3" aria-selected="false">03 消失的声音</button>
-          <button class="tab" type="button" role="tab" id="artifact-tab-4" aria-controls="artifact-panel-4" aria-selected="false">04 未曾拥有的童年</button>
-        </div>
-        <div class="tabpanel artifact-panel" id="artifact-panel-1" role="tabpanel" aria-labelledby="artifact-tab-1">
-          <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-nxs001.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-nxs001.jpg" alt="NXS-001 未降临的天气：玻璃展柜中悬着一团未落下的雪" width="1400" height="860" loading="lazy"></a></figure>
-          <div class="artifact-panel__copy">
-            <p class="case-kicker">NXS–001 / SKY</p>
-            <h3>未降临的天气</h3>
-            <p>一场雪停在了“还没有落下”的那一刻。展柜里没有天气，只有雪即将成为天气之前的悬停。</p>
-            <dl><dt>类型</dt><dd>自然事件</dd><dt>保存对象</dt><dd>雪尚未落下的状态</dd><dt>保存条件</dt><dd>不让它落下</dd><dt>禁令</dt><dd>DO NOT LET IT FALL.</dd></dl>
-          </div>
-        </div>
-        <div class="tabpanel artifact-panel" id="artifact-panel-2" role="tabpanel" aria-labelledby="artifact-tab-2" hidden>
-          <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-nxs002.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-nxs002.jpg" alt="NXS-002 未寄出的信：被固定展开的信封、折痕、蜡封与支架" width="1400" height="860" loading="lazy"></a></figure>
-          <div class="artifact-panel__copy">
-            <p class="case-kicker">NXS–002 / HAND</p>
-            <h3>未寄出的信</h3>
-            <p>一封没有寄出的信，留下的不是内容，而是折痕、纸纤维和封蜡。它停在手指与另一个人之间。</p>
-            <dl><dt>类型</dt><dd>通信</dd><dt>保存对象</dt><dd>折痕、纸纤维、封蜡的结构</dd><dt>保存条件</dt><dd>不拆开</dd><dt>禁令</dt><dd>DO NOT OPEN.</dd></dl>
-          </div>
-        </div>
-        <div class="tabpanel artifact-panel" id="artifact-panel-3" role="tabpanel" aria-labelledby="artifact-tab-3" hidden>
-          <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-nxs003.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-nxs003.jpg" alt="NXS-003 消失的声音：透明腔体内悬着一片金属质感的声学曲面" width="1400" height="860" loading="lazy"></a></figure>
-          <div class="artifact-panel__copy">
-            <p class="case-kicker">NXS–003 / AIR</p>
-            <h3>消失的声音</h3>
-            <p>声音消失后，留下的不是录音，而是它曾经占据过的空气。展柜里保存的是一段空腔的形状。</p>
-            <dl><dt>类型</dt><dd>听觉事件</dd><dt>保存对象</dt><dd>声音曾经占据的空腔</dd><dt>保存条件</dt><dd>不让它发声</dd><dt>禁令</dt><dd>DO NOT MAKE IT SOUND.</dd></dl>
-          </div>
-        </div>
-        <div class="tabpanel artifact-panel" id="artifact-panel-4" role="tabpanel" aria-labelledby="artifact-tab-4" hidden>
-          <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-nxs004.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-nxs004.jpg" alt="NXS-004 未曾拥有的童年：透明展柜里是一间准备好却无人住过的房间" width="1400" height="860" loading="lazy"></a></figure>
-          <div class="artifact-panel__copy">
-            <p class="case-kicker">NXS–004 / ROOM</p>
-            <h3>未曾拥有的童年</h3>
-            <p>一间为童年认真准备好、却从来没有被住过的房间。它保存的不是缺少什么，而是“本来可以发生的一切”。</p>
-            <dl><dt>类型</dt><dd>私人生活</dd><dt>保存对象</dt><dd>为童年预备好的一切</dd><dt>保存条件</dt><dd>不入住</dd><dt>禁令</dt><dd>DO NOT INHABIT.</dd></dl>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section case-section--paper" id="space">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">04 / 展馆图纸</p><h2>把“一座馆”画成可读的尺寸。</h2></div>
-        <p>概念不止停在海报上。我按真实展馆的制图规格做了总体平面、功能分区、参观动线和面积表：它有尺度、有房间，也有观众怎么走。</p>
-      </div>
-
-      <div class="case-grid case-grid--narrow">
-        <div>
-          <dl class="case-facts" style="grid-template-columns:1fr 1fr;margin-top:0">
-            <div><dt>40×34 m</dt><dd>概念建筑体量</dd></div>
-            <div><dt>1,360㎡</dt><dd>建筑外包络</dd></div>
-            <div><dt>1,170㎡</dt><dd>功能面积（含中庭）</dd></div>
-            <div><dt>80㎡</dt><dd>缺席中庭</dd></div>
-          </dl>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>一条 C 形单向回环把观众依次带过：入口序厅 → 未降临的天气 → 未寄出的信 → 消失的声音 → 未曾拥有的童年 → 档案阅读室 → 出口厅。</p>
-            <p>四个展区分别给了 <strong>130、120、140、150㎡</strong>。中间 10×8m 的“缺席中庭”不设第五件藏品，也不允许穿越——留白本身就是内容。</p>
-          </div>
-          <div class="case-link-row">
-            <a href="assets/collection/nexus-floor-plan.jpg" target="_blank" rel="noopener">看总体平面原图<span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <div class="plan-view" data-plan>
-          <div class="plan-view__nav" role="group" aria-label="展馆图纸切换">
-            <button type="button" data-plan-target="plan" aria-pressed="true">总体平面</button>
-            <button type="button" data-plan-target="zoning" aria-pressed="false">功能分区</button>
-            <button type="button" data-plan-target="circulation" aria-pressed="false">参观动线</button>
-          </div>
-          <figure class="plan-view__stage" data-plan-figure="plan" style="margin:0">
-            <img src="assets/collection/nexus-floor-plan.jpg" alt="NEXUS 总体建筑平面图 V2.0：A1 横版，包含四个展区、中央缺席中庭、入口、档案室与后勤区" width="2200" height="1554" loading="lazy">
-          </figure>
-          <figure class="plan-view__stage" data-plan-figure="zoning" hidden style="margin:0">
-            <img src="assets/collection/nexus-zoning.svg" alt="NEXUS 功能分区图：SKY、HAND、AIR、ROOM 四个核心展区与公共、档案、后勤区域的色块关系" loading="lazy">
-          </figure>
-          <figure class="plan-view__stage" data-plan-figure="circulation" hidden style="margin:0">
-            <img src="assets/collection/nexus-circulation.svg" alt="NEXUS 参观与后勤动线图：公众沿 C 形单向路线经过四个展区，后勤另走独立路线" loading="lazy">
-          </figure>
-          <figcaption>总体平面 V2.0，A1 横版，概念设计。展区的面积、柱网、入口、出口与中庭都能在图中核对；它是一套可继续深化的设计图，不冒充已经建成的建筑。</figcaption>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section" id="merch">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">05 / 衍生品牌</p><h2>把馆里的“缺席”，做成可以带走的物件。</h2></div>
-        <p>品牌 IP 不只是一套 Logo。我给它延展了 18 款衍生产品——四种藏品盒、档案卡、笔记本、书签、明信片、礼盒与手提袋，每一件都对应一种保存方式。</p>
-      </div>
-
-      <figure class="case-figure">
-        <a href="assets/collection/nexus-merch.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-merch.jpg" alt="NEXUS 文创系统总览：八格画面展示完整系列、悬浮盒、典藏盒、藏品卡、开盒状态、档案笔记本与手提袋" width="1900" height="878" loading="lazy"></a>
-        <figcaption><b>NEXUS 文创与包装系统</b>四件藏品对应四种结构：悬浮、密封、空腔、围合。盒盖、卡片、笔记本与礼盒延续同一套编号与版式；画面为概念渲染，不是实物拍摄。</figcaption>
-      </figure>
-
-      <div class="case-evidence">
-        <div class="case-evidence__item"><b>从藏品到商品</b><p>001 的雪需要悬浮，002 的信需要封缄，003 的声音需要留住空腔，004 的童年需要被围合。包装结构跟着藏品的保存条件走，而不是把 Logo 印在同一只盒子上。</p></div>
-        <div class="case-evidence__item"><b>从印刷到空间</b><p>同一套编号、字体、网格和色彩，从 A3 藏品页延续到礼盒、卡片、展签、导览与商店视觉。18 款 SKU 只是载体不同，不是 18 套风格。</p></div>
-        <div class="case-evidence__item"><b>品牌触点的另一头</b><p>NEXUS-LAB 品牌站把藏品档案、研究笔记与在线展览放进同一个阅读结构：它更像一座机构的网站，而不是一张作品展示页。</p></div>
-        <div class="case-evidence__item"><b>数字载体</b><p>Three.js 展厅把平面图变成可以走入的空间：从入口门洞进入中庭，再按 SKY → HAND → AIR → ROOM 的路线逐件靠近。屏幕上的灰、暗与留白，和纸面用的是同一套规则。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section case-section--ink" id="digital">
-    <div class="wrap">
-      <div class="case-section__head">
-        <div><p class="case-kicker">06 / 数字展厅</p><h2>同一套空间，<br>换一种方式走进去。</h2></div>
-        <p>在线展厅不是把效果图换个地方放。门洞、转角、展柜距离、光线落点，都按展馆的进深重做了一遍。</p>
-      </div>
-      <div class="case-grid case-grid--three">
-        <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-threshold.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-threshold.jpg" alt="NEXUS 在线展厅入口：深灰墙面与门洞，一束冷光铺在地面上" width="1440" height="900" loading="lazy"></a><figcaption><b>入口</b>门洞压低视线，先让人安静下来。</figcaption></figure>
-        <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-atrium.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-atrium.jpg" alt="NEXUS 在线展厅中庭：展柜在暗场里亮起，观众沿着回环路线前行" width="1440" height="900" loading="lazy"></a><figcaption><b>中庭</b>开放中庭让方向可读，也保留一块不陈列的空。</figcaption></figure>
-        <figure class="case-figure case-figure--dark"><a href="assets/collection/nexus-gallery-sky.jpg" target="_blank" rel="noopener"><img src="assets/collection/nexus-gallery-sky.jpg" alt="NEXUS 在线展厅 Sky 展区：深色空间中一座发光展柜" width="1440" height="900" loading="lazy"></a><figcaption><b>SKY</b>光只照到展柜，观众会自然靠近去看。</figcaption></figure>
-      </div>
-      <div class="case-grid case-grid--wide" style="margin-top:var(--s-7)">
-        <div class="case-prose">
-          <p>纸面上的四个展区是面积和动线；到了屏幕里，它们变成了走路时看见的距离。参观者先穿过门厅，再依次靠近四件藏品。每个展柜的亮度、反光与周围暗度都在为“看”服务。</p>
-          <p>另一条线是 NEXUS-LAB 品牌站。它用更接近研究机构网站的方式整理藏品档案、四件作品与收藏规则，让线上展览不是一段孤立的特效，而有上下文。</p>
-        </div>
-        <div>
-          <div class="case-link-row" style="margin-top:0;border-top-color:var(--c-inv-line)">
-            <a href="https://nexus-unhappened-archive2.pages.dev/" target="_blank" rel="noopener">进入在线展厅<span aria-hidden="true">↗</span></a>
-            <a href="assets/nexus-page.jpg" target="_blank" rel="noopener">看 NEXUS-LAB 页面<span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="case-note" style="margin-top:var(--s-5)"><b>说明</b>在线展厅从根页面进入；空间图纸与品牌站是同一套世界观的不同载体，不是三个互不相关的作品。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section" id="reflect">
-    <div class="wrap">
-      <div class="case-grid case-grid--wide">
-        <div>
-          <p class="case-kicker">07 / 回头看</p>
-          <h2>最难的不是想出四件藏品。</h2>
-          <div class="case-prose" style="margin-top:var(--s-5)">
-            <p>是把一句概念同时落实到四个地方：画面要有机构的克制，空间要能对得上尺寸，商品要符合各自的保存条件，网站又要让人愿意点进去。四者不能各说各话。</p>
-            <p>回看时，我更在意两件事：第一，观众能不能不看解释就感到“这里在收藏什么”；第二，图纸上的每个数字是否站得住。前者决定它是不是作品，后者决定它能不能被认真对待。</p>
-            <p>现在的空间仍是概念设计，下一阶段还要继续补无障碍、消防、卫生间和结构柱网的深化。这是我接下来会继续推进的部分。</p>
-          </div>
-          <div class="case-link-row">
-            <a href="home.html#work-nexus">回到作品集中的 NEXUS<span aria-hidden="true">←</span></a>
-            <a href="home.html#index">看完整总目<span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <figure class="case-figure">
-          <a href="assets/nexus-exhibit.png" target="_blank" rel="noopener"><img src="assets/nexus-exhibit.png" alt="NEXUS 展厅内部：沿导览路线排列的展柜与中央展品" width="1200" height="760" loading="lazy"></a>
-          <figcaption><b>展厅内部</b>观众在暗处行走，展柜里的光负责指路。空间的戏主要在明暗，而不是装饰。</figcaption>
+      <div class="c-fig-three c-reveal" style="margin-top:36px">
+        <figure class="c-figure">
+          <img src="assets/collection/nexus-merch.jpg" alt="NEXUS 衍生品：藏品盒、档案卡、礼盒与手提袋" width="1200" height="760" loading="lazy">
+          <figcaption><b>FIG.05</b><span>18 款衍生产品。包装结构跟保存条件走，而不是把 Logo 印在同一只盒子上。</span></figcaption>
+        </figure>
+        <figure class="c-figure">
+          <img src="assets/collection/nexus-threshold.jpg" alt="NEXUS 数字展厅入口门洞" width="1200" height="760" loading="lazy">
+          <figcaption><b>FIG.06</b><span>数字展厅入口。门洞压低视线，先让人安静下来。</span></figcaption>
+        </figure>
+        <figure class="c-figure">
+          <img src="assets/collection/nexus-atrium.jpg" alt="NEXUS 数字展厅中庭：开放中庭与暗场" width="1200" height="760" loading="lazy">
+          <figcaption><b>FIG.07</b><span>中庭。开放的中庭让方向可读，也保留一块不陈列的空。</span></figcaption>
         </figure>
       </div>
+
+      <div class="c-two-col" style="margin-top:36px">
+        <div>
+          <p class="c-eyebrow">What I delivered</p>
+          <ul class="c-list">
+            <li><strong>品牌系统：</strong>命名、编号、标识、档案版式、字体、色彩与导览。</li>
+            <li><strong>空间图纸：</strong>A1 总体平面、功能分区、C 形参观动线、面积表。</li>
+            <li><strong>衍生物：</strong>18 款 SKU，四种藏品对应四种结构：悬浮、封缄、空腔、围合。</li>
+            <li><strong>数字体验：</strong>NEXUS-LAB 品牌站 + Three.js 展厅，模拟按同样路线行走。</li>
+          </ul>
+        </div>
+        <div class="c-boundary">
+          <h3>Boundary / 边界</h3>
+          <p>NEXUS 是虚构博物馆；空间图纸为概念设计，不是已建成项目；文创为概念渲染，不是实物拍摄。现在的空间仍是概念设计，下一阶段还要补无障碍、消防、卫生间和结构柱网深化。</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="case-end">
-    <div class="wrap case-end__in">
-      <span class="case-end__label">NEXUS · 完整案例结束</span>
-      <a href="home.html#work-nexus">返回作品集 <span aria-hidden="true">→</span></a>
+  <nav class="c-pager" aria-label="案例翻页">
+    <div class="wrap c-pager" style="padding:0;border:0">
+      <a href="case-seasons.html"><span>Previous Case</span><strong>← 岁时集</strong></a>
+      <a href="case-lingxiao.html"><span>Next Case</span><strong>凌霄塔 →</strong></a>
     </div>
-  </div>
+  </nav>
+
+  <footer class="c-foot">
+    <div class="wrap c-foot__in">
+      <span>张航畅 · 作品集 · 2026</span>
+      <span><a href="home.html">作品集首页</a>　/　<a href="resume.html">网页简历</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
+    </div>
+  </footer>
 
 </main>
 
-<footer class="colophon">
-  <div class="wrap">
-    <div class="colophon__in">
-      <span><b>张航畅 · 作品集 · 2026</b><br>NEXUS · 不存在之物博物馆</span>
-      <span class="colophon__contact"><a href="mailto:3976909320@qq.com">3976909320@qq.com</a><br><a href="tel:13582130939">135 8213 0939</a></span>
-    </div>
-  </div>
-</footer>
-
-<script src="case-tabs.js"></script>
+<div class="c-toast" role="status" aria-live="polite"></div>
+<script src="case-v2.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="klein" data-mode="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,10 @@
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="theme-v2.css">
 <link rel="stylesheet" href="resume-web.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="theme-v2.js"></script>
 </head>
 <body>
 
@@ -22,7 +24,7 @@
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar__in">
-    <a class="brand" href="#top" aria-label="张航畅 · 回到顶部">
+<a class="brand" href="#top" aria-label="张航畅 resume / 2026 — 回到顶部">
       张航畅 <small>resume / 2026</small>
     </a>
     <nav class="topnav" aria-label="简历导航">
@@ -53,7 +55,7 @@
           <span>可远程</span>
           <span>可实习 3–6 个月</span>
         </p>
-        <div class="hero__facts" aria-label="关键数据">
+        <div class="hero__facts" role="group" aria-label="关键数据">
           <span><b>13</b> 件选编作品</span>
           <span><b>9</b> 轮 AURA 定版</span>
           <span><b>9402</b> px 长详情页</span>
@@ -62,13 +64,13 @@
       </div>
 
       <div class="hero__art">
-        <a class="hero__main" href="case-aura.html" aria-label="看 AURA · AMBER NO.01 完整案例">
+        <a class="hero__main" href="case-aura.html" aria-label="AURA · AMBER NO.01 9 轮 / 7 媒介">
           <img src="assets/aura-hero.jpg" alt="AURA · AMBER NO.01 产品主视觉：琥珀色香水瓶立在岩石台面上，暖光从左上方斜照" width="900" height="1126" fetchpriority="high">
-          <span class="hero__caption"><span>AURA · AMBER NO.01</span><span>9 轮 / 7 媒介</span></span>
+          <span class="hero__caption" aria-hidden="true"><span>AURA · AMBER NO.01</span><span>9 轮 / 7 媒介</span></span>
         </a>
-        <a class="hero__small" href="case-seasons.html" aria-label="看岁时集 · 山海团圆礼完整案例">
+        <a class="hero__small" href="case-seasons.html" aria-label="岁时集 / 9402px">
           <img src="assets/seasons-kv.jpg" alt="岁时集 · 山海团圆礼主视觉：红色礼盒、绿色手提袋与金属茶罐置于山水背景前" width="1700" height="1275" loading="lazy">
-          <span class="hero__small-label">岁时集 / 9402px</span>
+          <span class="hero__small-label" aria-hidden="true">岁时集 / 9402px</span>
         </a>
       </div>
     </div>
@@ -126,13 +128,13 @@
       <header class="r-head reveal">
         <div>
           <p class="r-kicker">02 / 选编作品</p>
-          <h2 class="r-title" id="works-title">13 件作品，按完成度往下排。</h2>
+          <h2 class="r-title" id="works-title">13 件作品，四个方向。</h2>
         </div>
         <p class="r-lede"><span class="hover-note">悬停预览，</span>点击任意一条看完整案例或作品页。每件都标明是成品、原型、方案，还是工具。</p>
       </header>
 
       <div class="works__layout">
-        <ol class="work-list reveal" aria-label="作品列表，按综合完成度排序">
+        <ol class="work-list reveal" aria-label="选编作品列表">
           <li>
             <a class="work is-current" href="case-aura.html" data-image="assets/aura-hero.jpg" data-title="AURA · AMBER NO.01" data-form="香水品牌视觉" data-status="成品" data-summary="8 段案例、7 种媒介、9 轮迭代；单光源下的玻璃材质与香调卡。" data-label="读完整案例" data-alt="AURA · AMBER NO.01 产品主视觉：琥珀色香水瓶立在岩石台面上，暖光从左上方斜照">
               <span class="work__no">01</span>
@@ -166,7 +168,7 @@
             </a>
           </li>
           <li>
-            <a class="work" href="home.html#work-pulse" data-image="assets/pulse-case-page.jpg" data-title="PULSE · 耳机" data-form="产品视觉" data-status="成品" data-summary="10P 案例册、87 分自评终版、三视图与干沥青／薄水膜受控 A/B。" data-label="看作品页" data-alt="PULSE 开放式运动耳机产品视觉：深色岩面上的挂耳式耳机与标题「先听见风，再看见光」">
+            <a class="work" href="case-pulse.html" data-image="assets/pulse-case.jpg" data-title="PULSE · 耳机" data-form="产品视觉" data-status="成品" data-summary="10P 案例册、结构锁定卡、三视图与干沥青／薄水膜受控 A/B。" data-label="读完整案例" data-alt="PULSE 开放式运动耳机产品视觉：深色岩面上的挂耳式耳机与标题「先听见风，再看见光」">
               <span class="work__no">05</span>
               <span class="work__main"><span class="work__title">PULSE · 耳机</span><span class="work__form">产品视觉</span></span>
               <span class="work__status">成品</span>

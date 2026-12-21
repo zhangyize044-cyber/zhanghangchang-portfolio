@@ -1,285 +1,268 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="klein" data-mode="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>岁时集 · 电商视觉 · 张航畅作品集</title>
+<title>岁时集 · 山海团圆礼 — 案例｜张航畅作品集</title>
+<meta name="description" content="岁时集 · 山海团圆礼案例：五色系统、两条母题、五个品类、750×9402px 电商详情页，以及可复用的提示词框架。">
 <meta name="dsh-design" content="web">
+<meta name="theme-color" content="#F3F4F1">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="print.css">
-<link rel="stylesheet" href="case-shell.css">
-<style>
-  .case-hero__media img { object-position: 50% 50%; }
-
-  /* 这张主视觉很亮，压一层更重的遮罩，标题才读得出来 */
-  .case-hero__media::after {
-    background:
-      linear-gradient(90deg, rgba(23,22,20,.78) 0%, rgba(23,22,20,.42) 46%, rgba(23,22,20,.12) 100%),
-      linear-gradient(180deg, rgba(23,22,20,.55) 0%, rgba(23,22,20,.28) 34%, rgba(23,22,20,.94) 100%);
-  }
-  .case-hero__sub { max-width: 34em; }
-
-  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-3); }
-  .swatch { display: flex; flex-direction: column; gap: var(--s-2); }
-  .swatch i { display: block; height: 88px; border: 1px solid rgba(23,22,20,.08); }
-  .swatch b { font-family: var(--f-latin); font-size: var(--fs-12); letter-spacing: .06em; font-weight: 500; }
-  .swatch span { font-family: var(--f-latin); font-size: var(--fs-11); color: var(--c-muted); letter-spacing: .04em; }
-
-  .detail-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--s-3);
-    align-items: start;
-  }
-  .detail-strip figure { margin: 0; }
-  .detail-strip img { width: 100%; height: auto; box-shadow: var(--edge-photo); }
-  .detail-strip figcaption {
-    margin-top: var(--s-2);
-    font-family: var(--f-latin);
-    font-size: var(--fs-12);
-    letter-spacing: .12em;
-    color: var(--c-inv-muted);
-  }
-
-  .family {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: var(--s-3);
-  }
-  .family figure { margin: 0; }
-  .family img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-  .family figcaption { margin-top: var(--s-2); font-size: var(--fs-11); color: var(--c-muted); letter-spacing: .06em; }
-
-  @media (max-width: 900px) {
-    .swatches { grid-template-columns: repeat(2, 1fr); }
-    .detail-strip { grid-template-columns: 1fr 1fr; }
-    .family { grid-template-columns: repeat(3, 1fr); }
-  }
-</style>
+<link rel="stylesheet" href="theme-v2.css">
+<link rel="stylesheet" href="resume-web.css">
+<link rel="stylesheet" href="case-v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="theme-v2.js"></script>
 </head>
-<body>
+<body class="case-v2">
 
-<header class="legacy-top">
-  <div class="legacy-top__in">
-    <a class="legacy-top__brand" href="home.html">张航畅 <span>ZHANG HANGCHANG</span></a>
-    <nav class="legacy-top__nav" aria-label="作品集导航">
-      <a href="home.html#work-seasons">← 返回作品集</a>
+<a class="skip-link" href="#brief">跳到正文</a>
+<div class="c-progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="home.html">张航畅 <small>case study / 2026</small></a>
+    <nav class="topnav" aria-label="案例导航">
+      <a href="home.html">作品集</a>
+      <a href="resume.html">简历</a>
+      <a class="topnav__pdf" href="export/张航畅_简历_2026.pdf" target="_blank" rel="noopener">PDF 简历 ↗</a>
     </nav>
   </div>
 </header>
 
-<div class="case-hero" role="region" aria-label="案例封面">
-  <div class="case-hero__media">
-    <img src="assets/seasons-kv.jpg" alt="岁时集主视觉：朱砂红礼盒与松绿手提袋置于岩石上，背景为青绿山水与一轮满月" width="1700" height="1275">
-  </div>
-  <div class="wrap">
-    <div class="case-hero__inner">
-      <div class="case-hero__no">Case 04 / E-commerce Visual</div>
-      <h1>岁时集 · 山海团圆礼</h1>
-      <p class="case-hero__sub">把四方风物，寄成一桌团圆。一个自命题的当代东方礼赠品牌：从主视觉、产品家族，到一条 9402px 的电商详情页与年货节海报，同一套识别系统贯穿实体与数字。</p>
-    </div>
-  </div>
-</div>
+<main class="c-body">
 
-<main>
-
-  <section class="section section--flush">
-    <div class="wrap">
-      <div class="meta-grid">
-        <div>
-          <span class="meta-k">Brand</span>
-          <span class="meta-v">岁时集 SEASONS COLLECTION（自命题）</span>
-        </div>
-        <div>
-          <span class="meta-k">Category</span>
-          <span class="meta-v">新春礼赠 · 茶 / 糕点 / 坚果 / 果干</span>
-        </div>
-        <div>
-          <span class="meta-k">Deliverable</span>
-          <span class="meta-v">KV + 产品家族 + 详情页 + 海报</span>
-        </div>
-        <div>
-          <span class="meta-k">Role</span>
-          <span class="meta-v">品牌设定 / 视觉系统 / 出图 / 排版 / 详情页</span>
-        </div>
+  <section class="c-hero">
+    <div class="wrap c-hero__grid">
+      <div class="c-hero__copy">
+        <p class="c-eyebrow">Case 02 / 岁时集 · 山海团圆礼</p>
+        <p class="c-hero__index">02 / 05 · E-commerce Visual</p>
+        <h1 class="c-title">岁时集<br>山海团圆礼<small>年货节最容易做俗，这次不做俗</small></h1>
+        <p class="c-sub">一套以山海与团圆为题的节庆电商视觉：五色按角色分配，两条母题贯穿 KV、海报、礼盒、场景与 SKU，最后落到一张 750 × 9402px 的长详情页。</p>
+        <dl class="c-meta">
+          <div><dt>Role</dt><dd>品牌设定 / 视觉系统 / 出图 / 排版 / 详情页</dd></div>
+          <div><dt>Tool</dt><dd>AI 生图 · Photoshop · HTML 详情页源码</dd></div>
+          <div><dt>Deliverables</dt><dd>KV + 产品家族 + 详情页 + 海报</dd></div>
+          <div><dt>Spec</dt><dd>750 × 9402px · 4 季 + 年货节</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <div class="eyebrow">01 / Brief</div>
-        <h2 class="h-section" style="margin-bottom:var(--s-5)">年货节最容易做俗，这次不做俗</h2>
-        <p class="body-copy">新春礼赠的默认解法是红金堆砌、福字灯笼、大字报促销。我把约束先写反：<b>当代东方、编辑式排版、精密产品静物</b>——远看有气势，近看有细节，去掉装饰骨架仍然成立。</p>
-        <p class="body-copy">文案也先定死：主标题只有一句"把四方风物，寄成一桌团圆。"，产品名只允许"岁时集""山海团圆礼"，<b>不写价格、日期、二维码、促销信息，不虚构认证、产地、销量</b>。</p>
-      </div>
-      <div class="verdict">
-        <div>
-          <p>顶部品牌名 → 中部产品山水主视觉 → 下部模块化案例总览。三块位置定死，剩下全是执行。</p>
-          <p class="small" style="margin-top:var(--s-3)">设计简报 · 六区构图，safe margin 5%</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--paper-2">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">02 / System</div>
-          <h2 class="h-section">五色系统与一个母题</h2>
-        </div>
-        <p class="lede" style="max-width:26em">朱砂红只给礼盒与封套，松绿给茶叶罐与手提袋，金色只做细线和压印——颜色按角色分配，不按好看分配。</p>
-      </div>
-
-      <div class="swatches">
-        <div class="swatch"><i style="background:#B93B30"></i><b>Cinnabar Red</b><span>#B93B30</span></div>
-        <div class="swatch"><i style="background:#F1E8D7"></i><b>Warm Jade White</b><span>#F1E8D7</span></div>
-        <div class="swatch"><i style="background:#27483D"></i><b>Pine Green</b><span>#27483D</span></div>
-        <div class="swatch"><i style="background:#B08D56"></i><b>Matte Gold</b><span>#B08D56</span></div>
-        <div class="swatch"><i style="background:#303334"></i><b>Ink Gray</b><span>#303334</span></div>
-      </div>
-
-      <div style="height:var(--s-6)"></div>
-
-      <div class="grid-2">
-        <p class="body-copy"><b>母题一：山水与邮路。</b>层叠山水、茶梯田、果园、田垄，一条细朱砂红的"邮路"线穿行其间，从远山收拢到礼盒——把远方风物寄到团圆桌上。这条线同时是包装压印纹、海报引导线和详情页的分屏分隔线。</p>
-        <p class="body-copy"><b>母题二：一轮团圆日。</b>圆形暖阳既是画面光源，也是礼盒上的圆形压印与 H5 的加载动效。一个形，三种用法，不多画一个装饰。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">03 / Family</div>
-          <h2 class="h-section">产品家族：五个品类，一套骨架</h2>
-        </div>
-        <p class="lede" style="max-width:26em">主礼盒是第一焦点，四个品类是第二层级，配套贺卡与手提袋在侧位。产品是主角，装饰不得压过产品。</p>
-      </div>
-
-      <figure class="figure figure--wide">
-        <img src="assets/seasons-hero-family.jpg" alt="岁时集产品家族合影：主礼盒、茶叶罐、糕点盒、坚果袋、果干袋与手提袋" width="1312" height="1199">
-        <figcaption class="figcap"><b>FIG.01</b><span>产品家族。横向磁吸礼盒、深松绿茶叶罐配香槟金盖、暖玉白糕点盒配朱砂封套、自立袋窄条开窗。</span></figcaption>
-      </figure>
-
-      <div style="height:var(--s-5)"></div>
-
-      <div class="family">
-        <figure>
-          <img src="assets/seasons-family.jpg" alt="家庭团聚场景：礼盒置于桌面中央" width="1400" height="787">
-          <figcaption>团圆场景</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/seasons-tray.jpg" alt="礼盒开盒陈列：内托深松绿，四个品类各自独立" width="1254" height="1254">
-          <figcaption>开盒陈列</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/seasons-lifestyle.jpg" alt="生活场景：礼盒与贺卡置于暖光桌面" width="1120" height="1400">
-          <figcaption>生活场景</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/seasons-sku-tea.jpg" alt="茶品类单品图：深松绿圆柱茶叶罐" width="540" height="570">
-          <figcaption>品类 · 茶</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/seasons-sku-pastry.jpg" alt="糕点品类单品图：暖玉白盒身配朱砂封套" width="540" height="570">
-          <figcaption>品类 · 糕点</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/seasons-scene-autumn.jpg" alt="秋季节气场景延展：山水与果园母题" width="1200" height="1200">
-          <figcaption>节气延展</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--ink">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">04 / E-commerce</div>
-          <h2 class="h-section">一条长图，按顺序说服</h2>
-        </div>
-        <p class="lede" style="max-width:26em">750px 宽、9402px 长，分四段读：看到 → 想要 → 相信 → 下单。分段按手机端的阅读节奏来。</p>
-      </div>
-
-      <div class="detail-strip">
-        <figure><img src="assets/seasons-detail-1.jpg" alt="详情页第 1 段：首屏 KV 与主礼盒" width="460" height="1441"><figcaption>01 / 首屏</figcaption></figure>
-        <figure><img src="assets/seasons-detail-2.jpg" alt="详情页第 2 段：品类拆解与卖点" width="460" height="1442"><figcaption>02 / 品类</figcaption></figure>
-        <figure><img src="assets/seasons-detail-3.jpg" alt="详情页第 3 段：材质、工艺与信任区" width="460" height="1442"><figcaption>03 / 信任</figcaption></figure>
-        <figure><img src="assets/seasons-detail-4.jpg" alt="详情页第 4 段：规格、场景与品牌尾屏" width="460" height="1441"><figcaption>04 / 规格 · 尾屏</figcaption></figure>
-      </div>
-
-      <p class="figcap" style="max-width:44em"><b>NOTE</b><span>详情页为 750×9402px 单张长图，此处按四段等分展示；文件可编辑源码随交付，改字不用重做版式。</span></p>
-
-      <div style="height:var(--s-7)"></div>
-
-      <div class="grid-2">
-        <figure class="figure">
-          <img src="assets/seasons-campaign-1.jpg" alt="年货节营销视觉上半段：活动主视觉与信息层级" width="520" height="1172">
-          <figcaption class="figcap"><b>CAMPAIGN 1/2</b><span>年货节承接页：利益点压在上半屏，产品保持在视觉中心。</span></figcaption>
-        </figure>
-        <figure class="figure">
-          <img src="assets/seasons-campaign-2.jpg" alt="年货节营销视觉下半段：品类与促销信息" width="520" height="1172">
-          <figcaption class="figcap"><b>CAMPAIGN 2/2</b><span>下半段按品类分区，避免促销信息压过品牌调性。</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <div class="eyebrow">05 / Result &amp; Limits</div>
-        <h2 class="h-section" style="margin-bottom:var(--s-5)">交付与边界</h2>
-        <div class="steps">
-          <div class="step">
-            <span class="step__no">A</span>
-            <span class="step__t">交付清单</span>
-            <span class="step__d">总览海报（2:3 / 1536×2304）、主视觉、产品家族图组、四个品类单品图、节气场景延展、详情页长图（750×9402）、年货节承接页、可编辑详情页源码。</span>
-          </div>
-          <div class="step">
-            <span class="step__no">B</span>
-            <span class="step__t">怎么保证一致</span>
-            <span class="step__d">五色卡 + 两条母题 + 包装结构说明先写成简报，所有出图逐字对齐同一份文案清单；不在后期临时加字、换色。</span>
-          </div>
-          <div class="step">
-            <span class="step__no">C</span>
-            <span class="step__t">边界</span>
-            <span class="step__d">自命题虚拟品牌，无真实客户与投放；不写价格与促销数据，也不虚构销量。它能证明的是体系能力与执行规格，不是转化率。</span>
-          </div>
-        </div>
-      </div>
-      <figure class="figure">
-        <img src="assets/seasons-poster.jpg" alt="岁时集品牌案例总览海报：上部品牌与主视觉，下部色卡、应用画廊与 H5 样机" width="1000" height="1500">
-        <figcaption class="figcap"><b>FIG.02</b><span>总览海报 2:3。上部品牌与产品山水主视觉，下部五模块：品牌策略 / 视觉识别 / 产品包装 / 营销应用 / 数字体验。</span></figcaption>
+      <figure class="c-hero__fig c-figure">
+        <img src="assets/seasons-kv.jpg" alt="岁时集 · 山海团圆礼主视觉：红色礼盒、绿色手提袋与香槟金茶叶罐置于山水背景前" width="1700" height="1275" style="aspect-ratio:4/3;max-height:560px;object-position:center" fetchpriority="high">
+        <figcaption><b>FIG.01</b><span>主视觉。朱砂红给礼盒与封套，松绿给手提袋；香槟金茶叶罐与细线压印按金属色处理。</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <div class="wrap">
-    <nav class="pager" aria-label="案例翻页">
-      <a href="case-aura.html">
-        <span class="k">Previous Case</span>
-        <span class="v">← AURA · AMBER NO.01</span>
-      </a>
-      <a href="case-storyboard.html">
-        <span class="k">Next Case</span>
-        <span class="v">点将 · 分镜与制作方案 →</span>
-      </a>
-    </nav>
-  </div>
+  <section class="c-section" id="brief">
+    <div class="wrap">
+      <div class="c-intro-grid c-reveal">
+        <div>
+          <p class="c-eyebrow">01 / 项目背景</p>
+          <h2>新春礼赠的默认解法，是红金堆砌。</h2>
+          <div class="c-body-copy">
+            <p>年货节最容易做俗：红金堆砌、福字灯笼、大字报促销。我把约束先写反——<strong>当代东方、编辑式排版、精密产品静物</strong>：远看有气势，近看有细节，去掉装饰骨架仍然成立。</p>
+            <p>文案也先定死：主标题只有一句“把四方风物，寄成一桌团圆。”；产品名只允许“岁时集”“山海团圆礼”。不写价格、日期、二维码、促销信息，不虚构认证、产地、销量。</p>
+          </div>
+          <ul class="c-chips" aria-label="项目关键词">
+            <li>新春礼赠</li><li>茶 / 糕点 / 坚果 / 果干</li><li>五色系统</li><li>一条长图</li>
+          </ul>
+        </div>
+        <div class="c-panel c-panel--accent">
+          <p class="c-eyebrow">02 / 核心挑战</p>
+          <h3>核心挑战：五个品类、四季节气、一张长图，怎么像同一个品牌做的。</h3>
+          <p>不是画五张漂亮的产品图，而是让它们共享同一套识别：颜色有分工、母题有复用、包装结构有说明、详情页的话术顺序能读下去。</p>
+          <p>所以先写系统再出图：五色卡 + 两条母题 + 包装结构说明先写成简报，所有图逐字对齐同一份文案清单；不在后期临时加字、换色。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section c-section--surface" id="approach">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">03 / 设计系统</p>
+          <h2>颜色按角色分配，不按好看分配。</h2>
+        </div>
+        <p>母题不是装饰，是贯穿物料的连接线：同一个“山水与邮路”，同时是包装压印纹、海报引导线和详情页的分屏分隔线。</p>
+      </header>
+
+      <div class="c-pillars c-reveal">
+        <article class="c-pillar">
+          <p class="c-pillar__no">01 / COLOR</p>
+          <h3>五色系统</h3>
+          <p>朱砂红给礼盒与封套，松绿给手提袋，茶叶罐走香槟金金属色，细线只做压印。<strong>颜色按角色分配</strong>，每个色值在简报里写死。</p>
+          <ul class="c-chips">
+            <li>#B93B30 朱砂红</li><li>#F1E8D7 暖玉白</li><li>#27483D 松绿</li><li>#B08D56 哑金</li><li>#303334 墨灰</li>
+          </ul>
+        </article>
+        <article class="c-pillar">
+          <p class="c-pillar__no">02 / MOTIF</p>
+          <h3>一条邮路，一轮团圆日</h3>
+          <p>层叠山水、茶梯田、果园、田垄，一条细朱砂红“邮路”线从远山收拢到礼盒。圆形暖阳既是光源，也是压印与加载动效。</p>
+        </article>
+        <article class="c-pillar">
+          <p class="c-pillar__no">03 / COPY</p>
+          <h3>文案先锁死</h3>
+          <p>只保留一句主标题和指定产品名，图片里<strong>不生成文字</strong>：文字与标识在排版阶段精确叠加，避免 AI 乱码与错字。</p>
+        </article>
+      </div>
+
+      <div class="c-fig-three c-reveal" style="margin-top:36px">
+        <figure class="c-figure">
+          <img src="assets/seasons-hero-family.jpg" alt="岁时集产品家族：主礼盒、茶叶罐、糕点盒、坚果袋与果干袋" width="1600" height="1000" loading="lazy">
+          <figcaption><b>FIG.02</b><span>产品家族。主礼盒是第一焦点，四个品类是第二层级；装饰不得压过产品。</span></figcaption>
+        </figure>
+        <figure class="c-figure">
+          <img src="assets/seasons-scene-autumn.jpg" alt="岁时集秋季场景延展：果园与礼盒" width="1600" height="1000" loading="lazy">
+          <figcaption><b>FIG.03</b><span>四季节气延展。同一产品家族换场景，不换结构、不换识别。</span></figcaption>
+        </figure>
+        <figure class="c-figure">
+          <img src="assets/seasons-poster.jpg" alt="岁时集总览海报：上部品牌与产品，下部五个模块" width="1080" height="1620" loading="lazy">
+          <figcaption><b>FIG.04</b><span>2:3 总览海报。品牌、山水主视觉与五个模块位置定死，剩下全是执行。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section" id="workflow">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">04 / AI 工作流</p>
+          <h2>关键过程：先锁身份，再批量换场景。</h2>
+        </div>
+        <p>提示词框架按“主体 → 场景 → 风格 → 光影 → 镜头 → 负面约束”拆开。主体和色值固定，场景是可替换变量——这样批量出图还能像同一家。</p>
+      </header>
+
+      <div class="c-tools c-reveal">
+        <span>Toolchain</span>
+        <em>设计简报锁色值 / 文案 / 规格 → AI 生图（设计简报记录：Seedream 5.5）→ Photoshop 修图合成 → HTML 详情页</em>
+        <em>AI：跨场景出图　·　我：色卡、母题、包装结构、文案层、详情页节奏</em>
+      </div>
+
+      <div class="c-flow c-reveal">
+        <article class="c-flow__step">
+          <p class="c-flow__no">01 / BRIEF</p>
+          <h3>锁材料</h3>
+          <p>五色卡、两条母题、包装结构、唯一准确文案清单；先写成可逐条检查的简报。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">02 / GENERATE</p>
+          <h3>批量出图</h3>
+          <p>同一产品跨场景、跨季节出图；固定主体锚点，只换“茶梯田 / 书房 / 果园 / 雪景”。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">03 / RETOUCH</p>
+          <h3>修图合成</h3>
+          <p>统一暖调与反差，校正包装结构与透视，保留压纹、山海金线；文字与标识在 PS 精确叠加。</p>
+        </article>
+        <article class="c-flow__step">
+          <p class="c-flow__no">04 / DELIVER</p>
+          <h3>排版落地</h3>
+          <p>750×9402px 长图按“看到 → 想要 → 相信 → 下单”分四段；另有年货节承接页与产品家族图组。</p>
+        </article>
+      </div>
+
+      <details class="c-prompt" open>
+        <summary>提示词框架 · AIGC 电商内容专项 <small>来自项目《AIGC 专项》原始框架</small></summary>
+        <div class="c-prompt__body">
+          <div class="c-prompt__label">
+            <span><b>PROMPT FRAMEWORK / SEASONS</b>　主体锚定 + 场景变量，是最初的提示词框架。</span>
+            <button class="c-copy" type="button" data-copy-target="prompt-seasons">复制</button>
+          </div>
+          <pre class="c-code" id="prompt-seasons"><code>提示词框架 · 岁时集 AIGC 电商内容专项
+
+主体：朱砂红硬盒 + 松绿茶罐，结构、色值与山海金线锚定
+场景：茶梯田 / 书房 / 果园 / 雪景，呼应四时风物
+风格：当代东方美学，哑光特种纸质感
+光影：柔和自然光，暖调，受控反差
+镜头：写实商业摄影，留白构图，一图一焦点
+负面约束：无文字、无水印、无人物、无包装变形、无多余装饰，避免伪汉字与廉价质感
+
+使用顺序：先固定主体与色值 → 每次只替换「场景」一个变量 → 批量出图 → 统一修图与排版。</code></pre>
+        </div>
+      </details>
+
+      <div class="c-two-col" style="margin-top:36px">
+        <div class="c-figure-grid">
+          <div class="c-fig-two">
+            <figure class="c-figure c-fig-portrait">
+              <img src="assets/seasons-detail-1.jpg" alt="岁时集详情页第 1 段：看到，首屏主视觉与礼盒" width="750" height="2350" loading="lazy">
+              <figcaption><b>01</b><span>看到</span></figcaption>
+            </figure>
+            <figure class="c-figure c-fig-portrait">
+              <img src="assets/seasons-detail-2.jpg" alt="岁时集详情页第 2 段：想要，产品家族与品类" width="750" height="2350" loading="lazy">
+              <figcaption><b>02</b><span>想要</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div>
+          <p class="c-eyebrow">05 / Detail page</p>
+          <h2 style="margin:0 0 16px;color:var(--fg);font-size:clamp(28px,3vw,40px);line-height:1.15">一条长图，按顺序说服。</h2>
+          <p class="c-body-copy">750px 宽、9402px 长，分四段读：<strong>看到 → 想要 → 相信 → 下单</strong>。分段按手机端的阅读节奏来，不是把图片往下堆。</p>
+          <ul class="c-list" style="margin-top:18px">
+            <li>详情页为 750×9402px 单张长图；文件可编辑源码随交付，改字不用重做版式。</li>
+            <li>主图卖点 → 品类家族 → 送礼场景 → 规格清单，一段只回答一个问题。</li>
+            <li>年货节承接页利益点压在上半屏，产品保持在视觉中心；下半段按品类分区。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-section c-section--surface" id="result">
+    <div class="wrap">
+      <header class="c-head c-reveal">
+        <div>
+          <p class="c-eyebrow">06 / 成果与边界</p>
+          <h2>把“一套系统”做成可以下单的长图。</h2>
+        </div>
+        <p>交付不是一张 KV，而是从总览海报、产品家族、场景、详情页到年货节承接页的一整套。</p>
+      </header>
+
+      <div class="c-metrics c-reveal">
+        <div class="c-metric"><b>9402<span style="font-size:18px">px</span></b><span>详情页长度 · 750 宽</span></div>
+        <div class="c-metric"><b>5 色</b><span>按角色分配，写死色值</span></div>
+        <div class="c-metric"><b>2 母题</b><span>山水邮路 / 团圆日</span></div>
+        <div class="c-metric"><b>4 季</b><span>+ 年货节</span></div>
+      </div>
+
+      <div class="c-two-col" style="margin-top:36px">
+        <div>
+          <p class="c-eyebrow">What I delivered</p>
+          <ul class="c-list">
+            <li><strong>交付清单：</strong>总览海报（2:3 / 1536×2304）、主视觉、产品家族图组、四个品类单品图、节气场景延展、详情页长图（750×9402）、年货节承接页、可编辑详情页源码。</li>
+            <li><strong>怎么保证一致：</strong>五色卡 + 两条母题 + 包装结构说明先写成简报；所有出图逐字对齐同一份文案清单。</li>
+            <li><strong>怎么验收：</strong>颜色按角色查、文案按清单查、包装不变形、AI 不出字，文字与标识在排版阶段叠加。</li>
+          </ul>
+        </div>
+        <div class="c-boundary">
+          <h3>Boundary / 边界</h3>
+          <p>自命题虚拟品牌，无真实客户与投放；不写价格与促销数据，也不虚构销量。这个案例能证明的是<strong>体系能力与执行规格</strong>，不是转化率。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="c-pager" aria-label="案例翻页">
+    <div class="wrap c-pager" style="padding:0;border:0">
+      <a href="case-aura.html"><span>Previous Case</span><strong>← AURA</strong></a>
+      <a href="case-nexus.html"><span>Next Case</span><strong>NEXUS →</strong></a>
+    </div>
+  </nav>
+
+  <footer class="c-foot">
+    <div class="wrap c-foot__in">
+      <span>张航畅 · 作品集 · 2026</span>
+      <span><a href="home.html">作品集首页</a>　/　<a href="resume.html">网页简历</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
+    </div>
+  </footer>
 
 </main>
 
-<footer class="legacy-foot">
-  <div class="legacy-foot__in">
-    <span>张航畅 · 作品集 · 2026</span>
-    <span><a href="home.html#work-seasons">← 返回作品集</a>　/　<a href="mailto:3976909320@qq.com">3976909320@qq.com</a></span>
-  </div>
-</footer></body>
+<div class="c-toast" role="status" aria-live="polite"></div>
+<script src="case-v2.js" defer></script>
+</body>
 </html>
