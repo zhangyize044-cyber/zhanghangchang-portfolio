@@ -581,7 +581,7 @@ a.work-row:hover .work-row__title { color: var(--c-gold-deep); }
 
 .atlas-chapter__head {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
   column-gap: var(--s-5);
   align-items: start;
   padding-bottom: var(--s-4);
@@ -591,7 +591,7 @@ a.work-row:hover .work-row__title { color: var(--c-gold-deep); }
 .atlas-chapter__no {
   color: var(--c-gold-deep);
   font-family: var(--f-latin);
-  font-size: var(--fs-72);
+  font-size: var(--fs-56);
   font-weight: 500;
   line-height: .86;
   letter-spacing: -.04em;
@@ -1483,7 +1483,12 @@ a.work-row:hover .work-row__title { color: var(--c-gold-deep); }
 
   .masthead__nav {
     margin-left: auto;
-    gap: var(--s-4);
+    gap: var(--s-3);
+  }
+
+  .masthead__nav a {
+    white-space: nowrap;
+    letter-spacing: .04em;
   }
 
   .cover__title {

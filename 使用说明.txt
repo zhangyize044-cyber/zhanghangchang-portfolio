@@ -29,3 +29,7 @@ https://zhangyize044-cyber.github.io/zhanghangchang-portfolio/
 网盘分享（B 计划）
 - 文件夹「网盘分享包」和「张航畅_网盘分享包_2026-12-19.zip」：简历、20 页作品集、凌霄塔 22 秒、PULSE 5 秒、先看说明、在线链接。
 - 上传到百度网盘 / 夸克 / 飞书后，把权限设为任何人可查看、不要设置提取码；只把生成的那一条链接贴到投递表的「相关链接」。
+
+网页简历（在线）
+https://zhangyize044-cyber.github.io/zhanghangchang-portfolio/resume.html
+作品集首页顶部新增「简历」入口；作品集内页的 HTML 压缩包已包含 resume.html / resume-web.css / resume-web.js。
